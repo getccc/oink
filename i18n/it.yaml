@@ -1,179 +1,297 @@
+# Alert labels
+callout_caution: "Attenzione"
+callout_important: "Importante"
+callout_note: "Nota"
+callout_tip: "Suggerimento"
+callout_warning: "Avviso"
+callout_success: "Successo"
+callout_danger: "Pericolo"
+callout_question: "Domanda"
+callout_example: "Esempio"
+callout_quote: "Citazione"
+callout_details: "Dettagli"
 # UI strings. Buttons and similar.
-ui_pager_prev: Precedente
-ui_pager_next: Successivo
-ui_read_more: Leggi tutto
-ui_search: Cerca nel sito…
-
-# Used in sentences such as "Posted in News"
-ui_in: in
-
+ui_pager_prev: "Precedente"
+ui_pager_next: "Successivo"
+ui_search: "Cerca…"
+ui_search_scope: "Cerca in"
+ui_search_scope_all: "Tutte le sezioni"
+ui_search_partial: "Corrispondenza parziale: {matched}/{total} termini"
+ui_search_partial_results: "Nessuna pagina corrisponde a tutti i termini; vengono mostrate corrispondenze parziali"
+ui_search_empty: "Nessun risultato trovato"
+ui_search_loading: "Caricamento indice di ricerca…"
+ui_search_body_load: "Cerca nel testo delle pagine ({size})"
+ui_search_body_loading: "Caricamento del testo delle pagine…"
+ui_search_results: "{count} risultati trovati"
+ui_search_nav: "Naviga"
+ui_search_open: "Apri"
+ui_search_close: "Chiudi"
+ui_palette_actions: "Azioni"
+ui_palette_page_actions: "Azioni pagina"
+ui_palette_preferences: "Preferenze"
+ui_palette_commands: "Comandi"
+ui_palette_quick_links: "Collegamenti rapidi"
+ui_palette_no_commands: "Nessun comando corrispondente"
+ui_palette_choose: "Scegli un’opzione"
+ui_palette_action_failed: "Impossibile completare l’azione"
+ui_palette_pages: "Pagine"
+ui_palette_index_unavailable: "Indice delle pagine non disponibile; le azioni funzionano comunque"
+ui_sidebar_nav: "Navigazione sezione"
+ui_heading_self_link: "Collegamento a questo titolo"
+ui_field_self_link: "Collegamento a questo campo"
+ui_preview_source: "Markdown"
+ui_preview_rendered: "Anteprima"
+ui_main_nav: "Navigazione principale"
+ui_home: "Home"
+ui_sidebar_expand: "Espandi barra laterale"
+ui_sidebar_collapse: "Comprimi barra laterale"
+ui_drawer_open: "Apri navigazione"
+ui_drawer_close: "Chiudi navigazione"
+ui_root_menu_label: "Scegli sezione"
+ui_tags_title: "Tag"
+ui_tag_title: "Tag"
+ui_categories_title: "Categorie"
+ui_category_title: "Categoria"
+ui_modules_title: "Moduli"
+ui_module_title: "Modulo"
+ui_authors_title: "Autori"
+ui_author_title: "Autore"
+ui_taxonomy_pages:
+  one: '{{ . }} pagina'
+  many: '{{ . }} di pagine'
+  other: '{{ . }} pagine'
+ui_taxonomies_title: 'Tassonomie'
+ui_theme_toggle: "Cambia tema colore"
+ui_theme_auto: "Sistema"
+ui_theme_light: "Chiaro"
+ui_theme_dark: "Scuro"
+ui_appearance: "Aspetto"
+ui_appearance_style: "Stile"
+ui_appearance_mode: "Colore"
+ui_appearance_close: "Chiudi le impostazioni di aspetto"
+ui_appearance_unsaved: "Il browser non salva le impostazioni: questa scelta vale solo per questa pagina."
+ui_preset_default: "Predefinito"
+ui_preset_paper: "Paper"
+ui_preset_slate: "Slate"
+ui_preset_ink: "Ink"
+ui_preset_terminal: "Terminal"
+ui_preset_news: "News"
+ui_preset_github: "GitHub"
+ui_toc_hide: "Nascondi sommario"
+ui_toc_show: "Mostra sommario"
+ui_language_select: "Scegli lingua"
+ui_language_switch: "Cambia lingua"
+ui_skip_to_content: "Vai al contenuto"
+ui_page_actions: "Azioni"
+ui_open_in_chatgpt: "Apri in ChatGPT"
+ui_open_in_claude: "Apri in Claude"
+ui_open_in_prompt: "Leggi %s così potrò farti domande al riguardo."
+ui_copy_markdown: "Copia Markdown"
+ui_copy_success: "Markdown copiato"
+ui_copy_error: "Impossibile copiare il Markdown"
+ui_share: "Condividi"
+ui_share_email: "Email"
+ui_copy_link: "Copia link"
+ui_copy_link_success: "Link copiato"
+ui_copy_link_error: "Impossibile copiare il link"
+ui_code_copy_label: "Copia codice"
+ui_code_copied: "Copiato"
+ui_code_copy_error: "Copia fallita"
+ui_code_show_all: "Mostra tutte le {{ .Count }} righe"
+ui_code_collapse: "Comprimi codice"
+ui_tabs_label: "Schede"
+ui_pricing_featured: "Consigliato"
+ui_pricing_included: "Incluso"
+ui_pricing_excluded: "Non incluso"
+ui_marquee_pause: "Metti in pausa il movimento"
+ui_kbd_with: "con"
+ui_single_key_shortcuts: Attiva le scorciatoie
+ui_keyboard_shortcuts: "Guida scorciatoie"
+ui_shortcut_tree_move: "Naviga nella barra laterale"
+ui_shortcut_tree_toggle: "Comprimi o espandi sezione"
+ui_shortcut_tree_open: "Apri la pagina selezionata"
+ui_shortcut_page_move: "Pagina precedente o successiva"
+ui_shortcut_search: "Cerca"
+ui_shortcut_commands: "Riquadro comandi"
+ui_shortcut_reading_mode: "Modalità Zen"
+ui_shortcut_language: "Cambia lingua"
+ui_shortcut_theme: "Cambia modalità colore"
+ui_shortcut_style: "Cambia stile"
+ui_shortcut_route: "Cambia sezione"
+ui_shortcut_group_navigation: "Navigazione"
+ui_shortcut_group_actions: "Azioni"
+ui_shortcut_group_view: "Visualizzazione"
+ui_shortcut_heading_move: "Titolo precedente o successivo"
+ui_shortcut_version: "Cambia versione"
+ui_shortcut_history: "Cronologia di navigazione"
+ui_shortcut_home: "Vai alla pagina iniziale"
+ui_shortcut_expand_all: "Espandi o comprimi tutto"
+ui_shortcut_page_width: "Larghezza pagina"
+ui_history_search: "Cerca nella cronologia"
+ui_history_empty: "Nessuna cronologia di navigazione"
+ui_history_clear: "Cancella cronologia"
+ui_history_cleared: "Cronologia di navigazione cancellata"
+ui_history_remove: "Rimuovi"
+ui_history_removed: "Rimosso dalla cronologia"
+ui_page_annotation: "Informazioni pagina"
+ui_backlinks: "Collegamenti inversi"
+ui_backlinks_more: "Mostra {{ . }} in più"
+ui_field_required: "obbligatorio"
+ui_action_unavailable: "non disponibile"
+ui_image_zoom_dialog: "Anteprima immagine"
+ui_image_zoom_open: "Apri anteprima immagine"
+ui_image_zoom_close: "Chiudi anteprima immagine"
+ui_diagram_expand: "Ingrandisci diagramma"
+ui_diagram_zoom_dialog: "Anteprima diagramma"
+ui_diagram_zoom_close: "Chiudi anteprima diagramma"
+ui_diagram_zoom_in: "Zoom avanti"
+ui_diagram_zoom_out: "Zoom indietro"
+ui_diagram_error: "Impossibile visualizzare il diagramma"
+ui_diagram_fit: Adatta alla finestra
+ui_diagram_download: Scarica SVG
+ui_diagram_download_started: Download SVG richiesto
+ui_diagram_download_error: Impossibile scaricare SVG
+ui_print_page: "Stampa questa pagina"
+ui_sidebar_expand_section: "Espandi sezione"
+ui_sidebar_collapse_section: "Comprimi sezione"
+ui_asciinema_timer: "Tempo di riproduzione"
+ui_openapi_spec: "Specifica OpenAPI"
+ui_release_view: "Visualizza rilascio"
+ui_release_source: "Sorgente"
+ui_release_released: "Rilasciato"
+ui_assets_file: "File"
+ui_assets_checksum: "Somma di controllo"
+ui_assets_copy: "Copia somma di controllo"
+ui_assets_copied: "Copiato"
+ui_assets_copy_all: "Copia tutte le somme di controllo"
+ui_assets_download: "Scarica file"
+ui_download_channels: "Canali di download"
+ui_download_unpublished: "In attesa di rilascio"
+ui_list_separator: ", "
+ui_blog_index_toggle: "Cambia layout"
 # Footer text
-footer_all_rights_reserved: Tutti i diritti riservati
-
-footer_privacy_policy: Privacy Policy
-
+footer_all_rights_reserved: "Tutti i diritti riservati"
+ui_footer_collapse: "Nascondi collegamenti piè di pagina"
+ui_footer_expand: "Mostra collegamenti piè di pagina"
 # Post (blog, article, etc.)
-post_byline_by: Di
-post_created: Creato
-post_last_mod: Ultima modifica
-post_edit_this: Modifica
-post_create_child_page: Create child page
-post_view_markdown: Visualizza Markdown
-post_create_issue: Crea issue di documentazione
-post_create_project_issue: Crea issue di progetto
-post_posts_in: Post in
-post_reading_time: minute read
-post_less_than_a_minute_read: less than a minute
-
+post_last_mod: "Ultima modifica"
+post_upstream: "{{ .work }}, {{ .copyright }}, con licenza {{ .license }}. Vedi l’{{ .notice }}."
+post_upstream_adapted: "Adattato da {{ .work }}, {{ .copyright }}, con licenza {{ .license }}. Vedi l’{{ .notice }} e la {{ .history }}."
+post_upstream_adapted_plain: "Adattato da {{ .work }}, {{ .copyright }}, con licenza {{ .license }}. Vedi l’{{ .notice }}."
+post_upstream_notice: "attribuzione"
+post_upstream_history: "cronologia delle modifiche"
+post_translated: "Questa pagina è una traduzione; fa fede l’{{ .original }}."
+post_translated_original: "originale"
+post_edit_this: "Modifica pagina"
+post_view_markdown: "Visualizza Markdown"
+post_create_child_page: "Crea sottopagina"
+post_create_issue: "Segnala problema (doc)"
+post_create_project_issue: "Segnala sul progetto"
+# One sentence per language rather than fragments joined in a template.
+post_meta_by_in: "Di {{ .Authors }} · In {{ .Section }}"
+post_meta_in: "In {{ .Section }}"
+post_reading_time: "minuti di lettura"
+post_less_than_a_minute_read: "meno di un minuto"
+post_word_count: "{{ .Count }} parole"
+post_reading_minutes: "{{ .Minutes }} min"
+post_read_original: "Leggi l’originale"
 # Print support
-print_printable_section: This is the multi-page printable view of this section.
-print_click_to_print: Click here to print
-print_show_regular: Return to the regular view of this page
-print_entire_section: Print entire section
-
-# Community
-community_join: >-
-  Join the {{ .Site.Title }} community
-community_introduce: >-
-  {{ .Site.Title }} is an open source project that anyone in the community can
-  use, improve, and enjoy. We'd love you to join us! Here's a few ways to find
-  out what's happening and get involved.
-community_learn: Learn and Connect
-community_using: >-
-  Using or want to use {{ .Site.Title }}? Find out more here:
-community_develop: Develop and Contribute
-community_contribute: >-
-  If you want to get more involved by contributing to {{ .Site.Title }}, join us
-  here:
-community_how_to: >-
-  You can find out how to contribute to {{ .Site.Title }} in our
-community_guideline: >-
-  Contribution Guidelines
-
-# Explicit English fallbacks for untranslated OINK UI strings.
-# Replace these values with reviewed translations when available.
-caution: Caution
-important: Important
-note: Note
-tip: Tip
-warning: Warning
-
-# UI strings. Buttons and similar.
-ui_search_empty: No results found
-ui_search_loading: Loading search index…
-ui_search_results: '{count} results found'
-ui_search_nav: Navigate
-ui_search_open: Open
-ui_search_close: Close
-ui_palette_pages: Pages
-ui_palette_index_unavailable: Page index unavailable; actions still work
-ui_palette_action_failed: Action could not be completed
-ui_palette_choose: Choose an option
-ui_palette_no_commands: No matching commands
-ui_palette_quick_links: Quick links
-ui_palette_actions: Actions
-ui_palette_commands: Commands
-ui_palette_preferences: Preferences
-ui_palette_page_actions: Page actions
-ui_palette_empty_query: Quick links and actions
-ui_sidebar_nav: Section navigation
-ui_main_nav: Main navigation
-ui_home: Home
-ui_sidebar_expand: Expand sidebar
-ui_sidebar_collapse: Collapse sidebar
-ui_drawer_open: Open navigation
-ui_drawer_close: Close navigation
-ui_root_menu_label: Choose section
-ui_tags_title: Tags
-ui_tag_title: Tag
-ui_categories_title: Categories
-ui_category_title: Category
-ui_theme_toggle: Toggle color theme
-ui_language: Language
-ui_theme: Theme
-ui_theme_auto: Follow system
-ui_theme_light: Light
-ui_theme_dark: Dark
-ui_toc_hide: Hide table of contents
-ui_toc_show: Show table of contents
-ui_language_select: Choose language
-ui_language_switch: Switch language
-ui_details: Details
-ui_skip_to_content: Skip to content
-ui_page_actions: Actions
-ui_copy_markdown: Copy Markdown
-ui_copy_success: Markdown copied
-ui_copy_error: Could not copy Markdown
-ui_print_page: Print this page
-ui_sidebar_expand_section: Expand section
-ui_sidebar_collapse_section: Collapse section
-ui_doc_carousel: Document carousel
-ui_carousel_previous: Previous card
-ui_carousel_next: Next card
-ui_asciinema_timer: Playback time
-
-# Used in sentences such as "Posted in News"
-ui_all: all
-
-# Footer text
-post_upstream_attribution: Upstream source and attribution
-post_downstream_modified:
-  This page includes downstream modifications by {{ .Site.Title }}.
-post_view_this: View page source
-feedback_title: Feedback
-feedback_question: Was this page helpful?
-feedback_positive: Yes
-feedback_negative: No
-
+print_printable_section: "Questa è la visualizzazione stampabile multi-pagina di questa sezione."
+print_click_to_print: "Clicca qui per stampare"
+print_show_regular: "Torna alla visualizzazione normale di questa pagina"
+print_entire_section: "Stampa l’intera sezione"
+# Feedback
+feedback_question: "Questa pagina è stata utile?"
+feedback_positive: "Sì"
+feedback_negative: "No"
+feedback_thanks: "Grazie: il tuo feedback ci aiuta a migliorare questa pagina."
+feedback_reason_prompt: "Cosa ti ha ostacolato? (opzionale)"
+feedback_reason_missing: "Informazioni mancanti"
+feedback_reason_outdated: "Errata o obsoleta"
+feedback_reason_failed: "I passaggi non hanno funzionato"
+feedback_reason_unclear: "Difficile da capire"
+feedback_details: "Aggiungi dettagli nei commenti"
+feedback_change: "Modifica risposta"
 # Table of contents
-toc_on_this_page: Content
-toc_top_of_page: Top of page
-
+toc_on_this_page: "In questa pagina"
 # Error pages
-error_404_title: Page not found
-error_404_body: >-
-  Sorry, this page does not exist. Try starting again from the home page.
-error_404_home: Go to the home page
-
-# Explicit English fallbacks for untranslated OINK UI strings.
-# Replace these values with reviewed translations when available.
-ui_code_copy: Copy
-ui_code_copy_label: Copy code
-ui_code_copied: Copied
-ui_code_copy_error: Copy failed
-ui_code_show_all: Show all {{ .Count }} lines
-ui_code_collapse: Collapse code
-ui_code_group_label: Code examples
-ui_kbd_with: with
-ui_field_required: required
-ui_action_unavailable: unavailable
-ui_field_default: default
-
-# Explicit English fallbacks for untranslated OINK UI strings.
-# Replace these values with reviewed translations when available.
-ui_open_in_chatgpt: Open in ChatGPT
-ui_open_in_claude: Open in Claude
-ui_open_in_prompt: Read from %s so I can ask questions about it.
-
-# Explicit English fallbacks for untranslated OINK UI strings.
-# Replace these values with reviewed translations when available.
-ui_image_zoom_dialog: Image preview
-ui_image_zoom_open: Open image preview
-ui_image_zoom_close: Close image preview
-
-# Explicit English fallbacks for untranslated OINK UI strings.
-# Replace these values with reviewed translations when available.
-version_banner_archived: >-
-  Version {{ .Version }} of the documentation is no longer actively maintained.
-  The site that you are currently viewing is an archived snapshot.
-version_banner_latest: For up-to-date documentation, see the {{ .Link }}.
-version_banner_latest_link: latest version
-
+error_404_title: "Pagina non trovata"
+error_404_body: "Spiacenti, questa pagina non esiste. Prova a ricominciare dalla pagina iniziale."
+error_404_home: "Vai alla pagina iniziale"
+# Version banner
+version_banner_archived: "La versione {{ .Version }} della documentazione non è più attivamente mantenuta. Il sito che stai visualizzando è una copia archiviata."
+version_banner_latest: "Per la documentazione aggiornata, consulta la {{ .Link }}."
+version_banner_latest_link: "versione più recente"
 # Comments
-comments_noscript: JavaScript is required to load comments.
-comments_noscript_link: View discussions on GitHub.
+comments_title: "Commenti"
+comments_error: "Impossibile caricare i commenti."
+comments_noscript: "È richiesto JavaScript per caricare i commenti."
+comments_noscript_link: "Visualizza le discussioni su GitHub."
+# LLM page actions
+ui_open_in_prompt_label: "Chiedi informazioni su questa pagina"
+ui_view_history: "Mostra cronologia"
+ui_table_scroll: "Tabella scorrevole"
+ui_table_expand: "Espandi tabella"
+ui_table_reader: "Lettore di tabelle"
+ui_table_reader_scroll: "Contenuto della tabella, scorri in orizzontale e verticale"
+ui_filetree_divider: "Ridimensiona la colonna dei commenti accanto all’albero dei file"
+book_figure: "Figura"
+book_table: "Tabella"
+book_equation: "Equazione"
+book_example: "Esempio"
+book_toc: "Sommario del libro"
+book_draft: "Bozza"
+book_draft_notice: "Questo capitolo è ancora in revisione."
+contributors_count: "contributori"
+# Article series
+ui_series_title: "Serie"
+ui_series_part: "Parte {{ .Part }} di {{ .Total }}"
+# Markdown output
+markdown_llms_index: "Indice LLMS:"
+markdown_section_pages: "Pagine sezione:"
+markdown_backlinks: "Collegamenti inversi:"
 
-# Explicit English fallbacks for untranslated OINK UI strings.
-# Replace these values with reviewed translations when available.
-ui_open_in_prompt_label: Ask about this page
-ui_view_history: View edit history
+# Expo icon tooltips and accessible names.
+ui_expo_layout: "Disposizione immagini"
+ui_expo_wall: "Parete di immagini"
+ui_expo_cards: "Schede immagine"
+ui_expo_seamless: "Parete senza spazi"
+ui_expo_size: "Dimensione delle immagini"
+ui_expo_fit: "Dimensione originale o adatta"
+ui_expo_expand: "Ingrandisci entro l’area di visualizzazione"
+ui_expo_original: "Apri immagine originale"
+ui_expo_locate: "Trova nell’album"
+ui_expo_play: "Riproduci animazioni"
+ui_expo_pause: "Sospendi animazioni"
+ui_expo_prev: "Immagine precedente"
+ui_expo_next: "Immagine successiva"
+
+# Translation comparison reader
+ui_compare_view: 'Vista doppia'
+ui_compare_sync: "Sincronizza"
+ui_compare_sync_approximate: 'Alcuni titoli differiscono tra le due pagine, quindi le posizioni tra i titoli corrispondenti sono stimate.'
+ui_compare_sync_progress: 'Nessun titolo comune permette di allineare queste pagine, quindi la sincronizzazione segue l’avanzamento della lettura nell’intero documento.'
+ui_compare_sync_unavailable: 'La sincronizzazione non è disponibile perché i titoli si ripetono o sono in un ordine diverso.'
+ui_shortcut_compare: 'Apri vista doppia'
+ui_compare_error: "Impossibile caricare questa pagina."
+ui_compare_loading: 'Caricamento…'
+ui_compare_retry: 'Riprova'
+
+ui_pagination: Paginazione
+ui_breadcrumb: Percorso di navigazione
+ui_nav_more: "Altra navigazione"
+
+ui_video_play: "Riproduci il video"
+ui_video_open: "Apri sul sito del video"
+ui_media_play: "Riproduci"
+ui_media_pause: "Pausa"
+ui_media_seek: "Posizione di riproduzione"
+ui_media_speed: "Velocità di riproduzione"
+ui_media_captions: "Sottotitoli"
+ui_media_mute: "Disattiva audio"
+ui_media_volume: "Volume"
+ui_media_fullscreen: "Schermo intero"
+ui_social_view_original: "Vedi l’originale"
+ui_map_label: "Mappa"
+ui_map_open_osm: "Apri in OpenStreetMap"
+ui_map_load: "Carica mappa"

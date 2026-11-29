@@ -1,43 +1,22 @@
 {{- /* Resolve image metadata without fetching remote sources. */ -}}
 {{- $name := .name | default "image" -}}
+{{- $label := printf "shortcode %q" $name -}}
+{{- if eq $name "image" }}{{ $label = "image" }}{{ else if eq $name "gallery" }}{{ $label = "gallery fence" }}{{ end -}}
+{{- with .label }}{{ $label = . }}{{ end -}}
 {{- $position := .position | default "unknown position" -}}
+{{- $parameter := .parameter | default "src" -}}
 {{- $page := .page -}}
 {{- $sourceValue := .src -}}
-{{- if ne (printf "%T" $sourceValue) "string" -}}
-  {{- errorf "shortcode %q: src must be a string at %s" $name $position -}}
-{{- end -}}
-{{- $source := strings.TrimSpace $sourceValue -}}
-{{- if not $source -}}
-  {{- errorf "shortcode %q: src must not be empty at %s" $name $position -}}
-{{- end -}}
+{{- if eq (printf "%T" $sourceValue) "string" }}{{ $sourceValue = strings.TrimSpace $sourceValue }}{{ end -}}
 {{- $validated := partial "content/url.html" (dict
-  "name" $name "parameter" "src" "position" $position "value" $source "kind" "image"
+  "name" $name "label" $label "parameter" $parameter "position" $position "value" $sourceValue "kind" "image"
 ) -}}
-{{- $parsedResult := try (urls.Parse $source) -}}
-{{- with $parsedResult.Err -}}
-  {{- errorf "shortcode %q: invalid src %q at %s: %s" $name $source $position . -}}
-{{- end -}}
-{{- $parsed := $parsedResult.Value -}}
-{{- $scheme := lower $parsed.Scheme -}}
+{{- $source := $validated.raw -}}
+{{- $scheme := $validated.scheme -}}
 
-{{- $kind := "static" -}}
-{{- $resource := false -}}
-{{- $lookup := strings.TrimPrefix "/" $source -}}
-{{- if not $scheme -}}
-  {{- if eq (.matchMode | default "exact") "legacy" -}}
-    {{- $resource = $page.Resources.GetMatch (printf "**%s*" $lookup) -}}
-  {{- else -}}
-    {{- $resource = $page.Resources.Get $lookup -}}
-  {{- end -}}
-  {{- if $resource -}}
-    {{- $kind = "page" -}}
-  {{- else -}}
-    {{- $resource = resources.Get $lookup -}}
-    {{- if $resource }}{{ $kind = "global" }}{{ end -}}
-  {{- end -}}
-{{- else -}}
-  {{- $kind = "remote" -}}
-{{- end -}}
+{{- $found := partial "content/resource-lookup.html" (dict "page" $page "source" $source "scheme" $scheme) -}}
+{{- $kind := $found.kind -}}
+{{- $resource := $found.resource -}}
 
 {{- $src := $validated.href -}}
 {{- $fullSrc := $src -}}
@@ -49,28 +28,40 @@
 {{- $byline := "" -}}
 {{- if $resource -}}
   {{- if not (reflect.IsImageResource $resource) -}}
-    {{- errorf "shortcode %q: src %q resolved to a non-image %s resource at %s" $name $source $kind $position -}}
-  {{- end -}}
-  {{- $src = $resource.RelPermalink -}}
-  {{- $fullSrc = $resource.RelPermalink -}}
-  {{- $mediaType = $resource.MediaType.Type -}}
-  {{- $processable = reflect.IsImageResourceProcessable $resource -}}
-  {{- if reflect.IsImageResourceWithMeta $resource -}}
-    {{- $width = $resource.Width -}}
-    {{- $height = $resource.Height -}}
-  {{- end -}}
-  {{- with $resource.Params -}}
-    {{- if isset . "alt" -}}
-      {{- $metadataAlt := index . "alt" -}}
-      {{- if ne (printf "%T" $metadataAlt) "string" -}}
-        {{- errorf "shortcode %q: image resource alt metadata must be a string at %s" $name $position -}}
+    {{- warnf "%s: %s %q resolved to a non-image %s resource at %s; dropping the image" $label $parameter $source $kind $position -}}
+    {{- /* The same drop the URL policy uses: an empty src, never a repaired
+         one -- and never a field read off the dropped resource, which is
+         what used to stop the build here instead of degrading. */ -}}
+    {{- $resource = false -}}
+    {{- $src = "" -}}
+    {{- $fullSrc = "" -}}
+  {{- else -}}
+    {{- /* The mechanical half of the answer -- URL, dimensions, media type,
+         processability -- comes from the shared media-result contract, the
+         same shape the representative and Landing resolvers speak. */ -}}
+    {{- $media := partial "_funcs/media-result.html" (dict "resource" $resource) -}}
+    {{- $src = $media.src -}}
+    {{- $fullSrc = $media.src -}}
+    {{- $mediaType = $media.mediaType -}}
+    {{- $processable = $media.processable -}}
+    {{- $width = $media.width -}}
+    {{- $height = $media.height -}}
+    {{- /* Alt validation stays here, where the warning belongs: the shared
+         contract reads metadata, this surface owns the author-facing rules. */ -}}
+    {{- with $resource.Params -}}
+      {{- if isset . "alt" -}}
+        {{- $metadataAlt := index . "alt" -}}
+        {{- if ne (printf "%T" $metadataAlt) "string" -}}
+          {{- warnf "%s: image resource alt metadata must be a string at %s; ignoring it" $label $position -}}
+        {{- else -}}
+          {{- $resourceAlt = strings.TrimSpace $metadataAlt -}}
+        {{- end -}}
       {{- end -}}
-      {{- $resourceAlt = strings.TrimSpace $metadataAlt -}}
+      {{- with index . "byline" }}{{ $byline = strings.TrimSpace (printf "%v" .) }}{{ end -}}
     {{- end -}}
-    {{- with index . "byline" }}{{ $byline = strings.TrimSpace (printf "%v" .) }}{{ end -}}
   {{- end -}}
 {{- else -}}
-  {{- $extension := lower (strings.TrimPrefix "." (path.Ext $parsed.Path)) -}}
+  {{- $extension := lower (strings.TrimPrefix "." (path.Ext $validated.path)) -}}
   {{- $mediaTypes := dict
     "avif" "image/avif" "bmp" "image/bmp" "gif" "image/gif"
     "heic" "image/heic" "heif" "image/heif" "ico" "image/x-icon"
@@ -86,20 +77,24 @@
 {{- if $hasAlt -}}
   {{- $altValue := .alt -}}
   {{- if ne (printf "%T" $altValue) "string" -}}
-    {{- errorf "shortcode %q: alt must be a string at %s" $name $position -}}
+    {{- warnf "%s: alt must be a string at %s; using the resource alt" $label $position -}}
+  {{- else -}}
+    {{- $alt = strings.TrimSpace $altValue -}}
   {{- end -}}
-  {{- $alt = strings.TrimSpace $altValue -}}
 {{- end -}}
 {{- $decorative := .decorative | default false -}}
 {{- if ne (printf "%T" $decorative) "bool" -}}
-  {{- errorf "shortcode %q: decorative must be boolean at %s" $name $position -}}
+  {{- warnf "%s: decorative must be boolean at %s; treating the image as meaningful" $label $position -}}
+  {{- $decorative = false -}}
 {{- end -}}
 {{- if and $decorative $hasAlt $alt -}}
-  {{- errorf "shortcode %q: decorative images must not define alt text at %s" $name $position -}}
+  {{- warnf "%s: decorative images must not define alt text at %s; dropping the alt text" $label $position -}}
 {{- end -}}
 {{- if $decorative }}{{ $alt = "" }}{{ end -}}
 {{- if and (.requireAlt | default false) (not $decorative) (not $alt) -}}
-  {{- errorf "shortcode %q requires meaningful alt text or decorative=true at %s" $name $position -}}
+  {{- warnf "%s requires meaningful alt text or decorative=true at %s; rendering it decorative" $label $position -}}
+  {{- $decorative = true -}}
+  {{- $alt = "" -}}
 {{- end -}}
 
 {{- return (dict

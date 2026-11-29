@@ -1,8 +1,19 @@
-<ul class="list-unstyled d-flex justify-content-between align-items-center mb-0 pt-5">
-  <li>
-    <a {{if .PrevInSection}}href="{{.PrevInSection.RelPermalink}}" aria-label="{{ T "ui_pager_prev" }} - {{.PrevInSection.Title}}" {{end}}class="btn btn-primary{{if not .PrevInSection}} disabled{{end}}"><span class="me-1">←</span>{{ T "ui_pager_prev" }}</a>
-  </li>
-  <li>
-    <a {{if .NextInSection}}href="{{.NextInSection.RelPermalink}}" aria-label="{{ T "ui_pager_next" }} - {{.NextInSection.Title}}" {{end}}class="btn btn-primary{{if not .NextInSection}} disabled{{end}}">{{ T "ui_pager_next" }}<span class="ms-1">→</span></a>
-  </li>
-</ul>
+{{- $outputFormat := lower (.Store.Get "tdOutputFormat" | default "html") -}}
+{{- $state := partialCached "pager-state.html" . .Site.BaseURL .Site.Language.Lang .RelPermalink $outputFormat -}}
+{{- if and $state.enabled (or $state.prev $state.next) -}}
+<nav class="td-pager d-print-none" data-td-pager
+  aria-label="{{ T "ui_pager_prev" }} / {{ T "ui_pager_next" }}">
+  {{- with $state.prev }}
+  <a class="td-pager__link td-pager__link--prev" href="{{ .RelPermalink }}"
+    aria-label="{{ T "ui_pager_prev" }} - {{ .LinkTitle }}" title="{{ .LinkTitle }}" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">{{ .LinkTitle }}</span>
+  </a>
+  {{- end }}
+  {{- with $state.next }}
+  <a class="td-pager__link td-pager__link--next" href="{{ .RelPermalink }}"
+    aria-label="{{ T "ui_pager_next" }} - {{ .LinkTitle }}" title="{{ .LinkTitle }}" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">{{ .LinkTitle }}</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end -}}

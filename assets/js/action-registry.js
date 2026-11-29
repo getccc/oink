@@ -9,23 +9,38 @@
   'use strict';
 
   var BUILTINS = new Set([
+    'compare_translations',
     'copy_markdown',
+    'copy_link',
     'open_chatgpt',
     'open_claude',
     'view_markdown',
     'view_history',
     'edit_page',
+    'create_child_page',
     'create_issue',
+    'create_project_issue',
+    'print_section',
     'print',
+    'switch_preset',
     'switch_theme',
     'switch_language',
     'switch_version',
     'open_github',
+    'browse_history',
   ]);
+  var ASSISTANTS = {
+    open_chatgpt: function (prompt) {
+      return 'https://chatgpt.com/?hints=search&prompt=' + encodeURIComponent(prompt);
+    },
+    open_claude: function (prompt) {
+      return 'https://claude.ai/new?q=' + encodeURIComponent(prompt);
+    },
+  };
   var SAFE_SCHEMES = new Set(['http:', 'https:']);
 
   function readManifest(documentObject) {
-    var node = documentObject.getElementById('oink-action-manifest');
+    var node = documentObject.getElementById('td-action-manifest');
     if (!node) return { version: 1, actions: [], commands: [] };
     try {
       var parsed = JSON.parse(node.textContent || '{}');
@@ -54,6 +69,7 @@
     var windowObject = options.window || global;
     var documentObject = options.document || windowObject.document;
     var manifest = options.manifest || readManifest(documentObject);
+    var clipboard = options.clipboard || windowObject.OinkClipboard || global.OinkClipboard;
     var fetchApi =
       options.fetch ||
       (windowObject.fetch
@@ -132,50 +148,38 @@
       return pending;
     }
 
-    function fallbackCopy(text) {
-      return new Promise(function (resolve, reject) {
-        var textarea = documentObject.createElement('textarea');
-        textarea.value = text;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        documentObject.body.appendChild(textarea);
-        textarea.select();
-        try {
-          if (documentObject.execCommand('copy')) resolve();
-          else reject(failure('clipboard_failed', null));
-        } catch (error) {
-          reject(error);
-        }
-        textarea.remove();
-      });
+    function writeClipboard(text) {
+      return clipboard.writeText(text, documentObject, windowObject.navigator);
     }
 
-    function writeClipboard(text) {
-      var clipboard = windowObject.navigator && windowObject.navigator.clipboard;
-      return clipboard && clipboard.writeText
-        ? clipboard.writeText(text)
-        : fallbackCopy(text);
+    // The prompt names the address being read, so the deployed host, query
+    // string and current fragment survive; the descriptor's URL is only the
+    // no-JavaScript fallback.
+    function assistantPrompt(actionOrId) {
+      var action = typeof actionOrId === 'string' ? get(actionOrId) : actionOrId;
+      if (!action || action.available === false || !ASSISTANTS[action.id]) return '';
+      if (
+        typeof action.promptTemplate !== 'string' ||
+        action.promptTemplate.indexOf('%s') < 0
+      ) return '';
+      return action.promptTemplate.replace('%s', function () {
+        return windowObject.location.href;
+      });
     }
 
     function resolveUrl(actionOrId, value) {
       var action = typeof actionOrId === 'string' ? get(actionOrId) : actionOrId;
       if (!action || action.available === false) return null;
-      if (action.id === 'open_chatgpt' || action.id === 'open_claude') {
-        if (
-          typeof action.promptTemplate !== 'string' ||
-          action.promptTemplate.indexOf('%s') < 0
-        ) return null;
-        var prompt = action.promptTemplate.replace('%s', function () {
-          return windowObject.location.href;
-        });
-        var assistantUrl = action.id === 'open_chatgpt'
-          ? 'https://chatgpt.com/?hints=search&prompt=' + encodeURIComponent(prompt)
-          : 'https://claude.ai/new?q=' + encodeURIComponent(prompt);
-        return safeUrl(assistantUrl, windowObject.location.href);
+      if (ASSISTANTS[action.id]) {
+        var prompt = assistantPrompt(action);
+        return prompt ? safeUrl(ASSISTANTS[action.id](prompt), windowObject.location.href) : null;
       }
       var target = value && value.url ? value.url : action.url;
       return safeUrl(target, windowObject.location.href);
+    }
+
+    function home() {
+      return typeof manifest.home === 'string' ? safeUrl(manifest.home, windowObject.location.href) : null;
     }
 
     function openUrl(action, value) {
@@ -204,6 +208,17 @@
         return fetchMarkdown(action.url)
           .then(writeClipboard)
           .then(function () { return { action: action }; });
+      }
+      if (id === 'copy_link') {
+        // The descriptor carries the page's canonical URL; a control may name
+        // its own instead. Either way it goes through the same scheme check as
+        // a navigation, so nothing but an http(s) URL reaches the clipboard.
+        var link = safeUrl(
+          (context.value && context.value.url) || action.url,
+          windowObject.location.href,
+        );
+        if (!link) return Promise.reject(failure('unsafe_url', action));
+        return writeClipboard(link).then(function () { return { action: action }; });
       }
       if (id === 'print') {
         windowObject.print();
@@ -248,11 +263,6 @@
       executors.set(id, executor);
     }
 
-    function invalidateMarkdown(url) {
-      if (url) markdown.delete(url);
-      else markdown.clear();
-    }
-
     return Object.freeze({
       get: get,
       list: list,
@@ -263,8 +273,8 @@
       runCommand: runCommand,
       registerExecutor: registerExecutor,
       preloadMarkdown: fetchMarkdown,
-      invalidateMarkdown: invalidateMarkdown,
       resolveUrl: function (id, value) { return resolveUrl(id, value); },
+      home: home,
       safeUrl: function (value) { return safeUrl(value, windowObject.location.href); },
     });
   }

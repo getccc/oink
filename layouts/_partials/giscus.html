@@ -45,12 +45,31 @@
 {{- end -}}
 
 {{- .Page.Store.Set "hasGiscus" true -}}
-{{- $ariaLabel := index $giscus "arialabel" | default "Comments" -}}
-{{- $errorMessage := index $giscus "errormessage" | default "Comments could not be loaded." -}}
+{{- $ariaLabel := index $giscus "arialabel" | default (T "comments_title") -}}
+{{- $errorMessage := index $giscus "errormessage" | default (T "comments_error") -}}
 {{- $theme := index $giscus "theme" | default "auto" -}}
-{{- $lightTheme := index $giscus "lighttheme" | default "light" -}}
-{{- $darkTheme := index $giscus "darktheme" | default "dark" -}}
-<section class="td-comments d-print-none"
+{{- /* OINK's own giscus palettes are published only on pages that render
+       comments; a site may still name a giscus built-in theme or its own
+       stylesheet URL. */ -}}
+{{- $lightTheme := index $giscus "lighttheme" | default (resources.Get "css/giscus-light.css").Permalink -}}
+{{- $darkTheme := index $giscus "darktheme" | default (resources.Get "css/giscus-dark.css").Permalink -}}
+{{- $presetThemes := dict -}}
+{{- $preset := partialCached "preset-config.html" "preset-global" .Site.Language.Lang -}}
+{{- range union (slice "paper" "slate") $preset.offered -}}
+  {{- $name := . -}}
+  {{- $modes := dict -}}
+  {{- range slice "light" "dark" -}}
+    {{- $mode := . -}}
+    {{- $resource := resources.Get (printf "css/giscus-%s.css" $mode) -}}
+    {{- if ne $name "slate" -}}
+      {{- $resource = slice $resource (resources.Get (printf "css/giscus-%s-%s.css" $name $mode)) | resources.Concat (printf "css/giscus-%s-%s-bundle.css" $name $mode) -}}
+    {{- end -}}
+    {{- $url := index $giscus (printf "%stheme" $mode) | default $resource.Permalink -}}
+    {{- $modes = merge $modes (dict $mode $url) -}}
+  {{- end -}}
+  {{- $presetThemes = merge $presetThemes (dict $name $modes) -}}
+{{- end -}}
+<section id="td-comments" class="td-comments d-print-none"
   data-td-giscus
   data-repo="{{ $repo }}"
   data-repo-id="{{ $repoID }}"
@@ -62,12 +81,13 @@
   data-emit-metadata="{{ $emitMetadata }}"
   data-input-position="{{ index $giscus "inputposition" | default "top" }}"
   data-theme="{{ $theme }}"
-  data-theme-light="{{ $lightTheme }}"
-  data-theme-dark="{{ $darkTheme }}"
+  data-td-preset-themes="{{ $presetThemes | jsonify }}"
+  data-td-theme-light="{{ $lightTheme }}"
+  data-td-theme-dark="{{ $darkTheme }}"
   data-lang="{{ $lang }}"
   data-loading="{{ index $giscus "loading" | default "lazy" }}"
   {{- with index $giscus "term" }} data-term="{{ . }}"{{ end }}
-  data-error-message="{{ $errorMessage }}"
+  data-td-error-message="{{ $errorMessage }}"
   aria-label="{{ $ariaLabel }}"
   aria-busy="true">
   <div data-td-giscus-container></div>

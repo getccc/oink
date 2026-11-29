@@ -1,24 +1,24 @@
 {{/* cSpell:ignore pagelinks */ -}}
 {{- $page := .page -}}
 {{- $dropup := .dropup | default false -}}
-{{- $menuName := $page.Site.Params.version_menu -}}
-{{- $path := "" -}}
-{{- if $page.Site.Params.version_menu_pagelinks }}{{ $path = $page.Page.RelPermalink }}{{ end -}}
+{{- $iconOnly := .iconOnly | default false -}}
+{{- $menuName := $page.Site.Params.version_menu | default "Version" -}}
 {{- $baseURL := strings.TrimSuffix "/" $page.Site.BaseURL -}}
 
-<div class="td-version-menu dropdown{{ if $dropup }} dropup{{ end }}" data-td-version-menu>
-  <button class="td-version-menu__title" type="button" data-bs-toggle="dropdown"
-    aria-haspopup="true" aria-expanded="false" aria-label="{{ $menuName | plainify }}">
-    <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+<div class="td-version-menu{{ if $dropup }} td-version-menu--up{{ end }}{{ if $iconOnly }} td-version-menu--icon-only{{ end }}" data-td-version-menu data-td-nav-hover>
+  <button class="td-version-menu__title" type="button" data-td-nav-hover-trigger data-td-nav-hover-open
+    aria-expanded="false" aria-label="{{ $menuName | plainify }}">
+    {{- partialCached "shell/icon.html" "code-branch" "version-code-branch" -}}
+    {{- if not $iconOnly }}
     <span class="td-version-menu__title-text">{{ $menuName | markdownify }}</span>
-    {{- partialCached "shell/icon.html" "chevron-down" "version-chevron" -}}
+    {{- end }}
   </button>
-  <ul class="dropdown-menu{{ if $dropup }} dropdown-menu-up{{ end }}">
+  <ul class="td-version-menu__list">
     {{- range $page.Site.Params.versions -}}
       {{- $isSeparator := eq .name "---" -}}
       <li>
         {{- if $isSeparator -}}
-          {{- if .url }}{{ warnf "Version menu '%s': separator with URL is not allowed" $menuName }}{{ end -}}
+          {{- if .url }}{{ warnf "version menu %q: a separator must not carry a URL" $menuName }}{{ end -}}
           <hr class="dropdown-divider">
         {{- else -}}
           {{- $url := strings.TrimSuffix "/" (.url | default "") -}}
@@ -26,11 +26,11 @@
           {{- $isDisabled := not $url -}}
           {{- $name := .name | default .version -}}
           {{- $kind := .kind | default (cond $isDisabled "text" "") -}}
-          {{- $pagelinks := ne .pagelinks false -}}
-          {{- if $url }}
+          {{- $href := partial "content/version-url.html" (dict "page" $page "entry" .) -}}
+          {{- if $href }}
           <a class="dropdown-item{{ if $isActive }} active{{ end }}{{ with $kind }} dropdown-item-{{ . }}{{ end }}"
             {{- if $isActive }} aria-current="page"{{ end }}
-            href="{{ $url }}{{ if $pagelinks }}{{ $path }}{{ end }}">{{ $name | markdownify }}</a>
+            href="{{ $href }}">{{ $name | markdownify }}</a>
           {{- else }}
           <span class="dropdown-item disabled{{ with $kind }} dropdown-item-{{ . }}{{ end }}">{{ $name | markdownify }}</span>
           {{- end -}}

@@ -62,38 +62,10 @@
     return normalizeCopiedText(commands.join('\n'));
   };
 
-  const fallbackCopy = (text) => {
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.setAttribute('readonly', '');
-    textarea.style.position = 'fixed';
-    textarea.style.inset = '-9999px auto auto -9999px';
-    document.body.append(textarea);
-    textarea.select();
-    textarea.setSelectionRange(0, textarea.value.length);
-    let copied = false;
-    try {
-      copied = document.execCommand('copy');
-    } finally {
-      textarea.remove();
-    }
-    if (!copied) throw new Error('clipboard fallback was rejected');
-  };
-
-  const writeClipboard = async (text) => {
-    if (navigator.clipboard?.writeText) {
-      try {
-        await navigator.clipboard.writeText(text);
-        return;
-      } catch (_) {
-        // Permission or secure-context failures may still allow the fallback.
-      }
-    }
-    fallbackCopy(text);
-  };
+  const writeClipboard = (text) => window.OinkClipboard.writeText(text);
 
   const updateCopyControl = (button, state, label) => {
-    button.dataset.state = state;
+    button.dataset.tdState = state;
     button.setAttribute('aria-label', label);
     button.setAttribute('title', label);
     const icon = button.querySelector('i');
@@ -103,37 +75,66 @@
           ? 'fa-solid fa-check'
           : state === 'error'
             ? 'fa-solid fa-triangle-exclamation'
-            : 'fa-solid fa-copy';
+            : 'fa-regular fa-copy';
+    }
+  };
+
+  // A floating control (untitled block) is only visible while the block is
+  // hovered / keyboard-focused or while it shows a result. Reset must not swap
+  // the glyph back to "copy" in front of the reader: if nothing else keeps the
+  // control visible, drop the result state first so it fades out still showing
+  // the check, and restore the idle glyph once it is gone.
+  const controlStaysVisible = (button) => {
+    const root = resolveRoot(button);
+    if (!root || !button.closest('.td-code__utilities--compact')) return true;
+    if (window.matchMedia?.('(hover: none)').matches) return true;
+    try {
+      return root.matches(':hover') || root.matches(':has(:focus-visible)');
+    } catch (_) {
+      return root.matches(':hover') || root.matches(':focus-within');
     }
   };
 
   const resetCopyControl = (button) => {
     const timer = resetTimers.get(button);
     if (timer) window.clearTimeout(timer);
-    const label = button.dataset.labelCopy || 'Copy code';
-    updateCopyControl(button, 'idle', label);
-    button.disabled = false;
+    const label = button.dataset.tdLabelCopy || 'Copy code';
+    button.removeAttribute('aria-disabled');
+    if (controlStaysVisible(button)) {
+      updateCopyControl(button, 'idle', label);
+      return;
+    }
+    button.dataset.tdState = 'idle';
+    resetTimers.set(
+      button,
+      window.setTimeout(() => {
+        // A new copy may have started during the fade; leave its state alone.
+        if (button.dataset.tdState === 'idle') {
+          updateCopyControl(button, 'idle', label);
+        }
+      }, 240),
+    );
   };
 
   const handleCopy = async (button) => {
     const root = resolveRoot(button);
     const code = findCode(root);
-    if (!root || !code || button.disabled) return;
+    if (!root || !code || button.disabled || button.getAttribute('aria-disabled') === 'true') return;
 
     const status = root.querySelector('[data-td-code-status]');
-    button.disabled = true;
+    button.setAttribute('aria-disabled', 'true');
     if (status) status.textContent = '';
     try {
       const text =
-        button.dataset.copyMode === 'command'
+        button.dataset.tdCopyMode === 'command'
           ? extractCommands(code)
           : extractAll(code);
       await writeClipboard(text);
-      const label = button.dataset.labelCopied || 'Copied';
+      const label = button.dataset.tdLabelCopied || 'Copied';
       updateCopyControl(button, 'success', label);
       if (status) status.textContent = label;
     } catch (error) {
-      const label = button.dataset.labelError || 'Copy failed';
+      const label = button.dataset.tdLabelError || 'Copy failed';
       updateCopyControl(button, 'error', label);
       if (status) status.textContent = label;
       console.error('OINK code block: unable to copy code:', error);
@@ -151,7 +152,7 @@
   };
 
   const setCollapsedFocus = (root, collapsed) => {
-    const limit = Number.parseInt(root.dataset.collapseLines || '', 10);
+    const limit = Number.parseInt(root.dataset.tdCollapseLines || '', 10);
     if (!limit) return;
     // Keep the complete source in the accessibility tree, but do not leave
     // clipped line anchors in the keyboard tab order.
@@ -182,10 +183,12 @@
   };
 
   function measureCollapse(root) {
-    const limit = Number.parseInt(root.dataset.collapseLines || '', 10);
+    const limit = Number.parseInt(root.dataset.tdCollapseLines || '', 10);
     const viewport = root.querySelector('[data-td-code-viewport]');
     const button = root.querySelector('[data-td-code-expand]');
-    if (!limit || !viewport || !button || root.offsetParent === null) return;
+    if (!limit || !viewport || !button) return;
+    resizeObserver?.observe(viewport);
+    if (root.getClientRects().length === 0) return;
 
     const lines = sourceLines(root);
     if (lines.length <= limit) return;
@@ -213,11 +216,10 @@
       );
       setCollapsedFocus(root, false);
     } else {
-      root.classList.add('is-collapsible', 'is-collapsed');
+      root.classList.add('is-collapsible', 'td-is-collapsed');
       setCollapsedFocus(root, true);
     }
     button.hidden = false;
-    resizeObserver?.observe(viewport);
   }
 
   const setExpanded = (root, expanded) => {
@@ -228,8 +230,8 @@
     }
 
     const label = expanded
-      ? button.dataset.labelCollapse
-      : button.dataset.labelExpand;
+      ? button.dataset.tdLabelCollapse
+      : button.dataset.tdLabelExpand;
     const text = button.querySelector('span');
     if (text && label) text.textContent = label;
     button.setAttribute('aria-expanded', String(expanded));
@@ -240,7 +242,7 @@
         '--td-code-expanded-height',
         `${viewport.scrollHeight}px`,
       );
-      root.classList.remove('is-collapsed');
+      root.classList.remove('td-is-collapsed');
       root.classList.add('is-expanded');
     } else {
       setCollapsedFocus(root, true);
@@ -251,7 +253,7 @@
       // Force the current pixel height before transitioning to the line limit.
       void viewport.offsetHeight;
       root.classList.remove('is-expanded');
-      root.classList.add('is-collapsed');
+      root.classList.add('td-is-collapsed');
       const rect = root.getBoundingClientRect();
       if (rect.top < 0) {
         root.scrollIntoView({ block: 'start', behavior: 'auto' });
@@ -269,7 +271,7 @@
     }
     const target = document.getElementById(id);
     const root = target?.closest('[data-td-code]');
-    if (root?.classList.contains('is-collapsed')) {
+    if (root?.classList.contains('td-is-collapsed')) {
       setExpanded(root, true);
       window.requestAnimationFrame(() =>
         target.scrollIntoView({ block: 'nearest', behavior: 'auto' }),
@@ -281,7 +283,7 @@
     scope.querySelectorAll('[data-td-code]').forEach((root) => {
       measureCollapse(root);
     });
-    document.querySelectorAll('[data-td-code-copy]').forEach((button) => {
+    scope.querySelectorAll('[data-td-code-copy]').forEach((button) => {
       if (findCode(resolveRoot(button))) button.hidden = false;
     });
     window.requestAnimationFrame(expandHashTarget);
@@ -300,10 +302,8 @@
     }
   });
 
-  document.addEventListener('shown.bs.tab', (event) => {
-    const selector = event.target.getAttribute('data-bs-target');
-    if (!selector) return;
-    const panel = document.querySelector(selector);
+  document.addEventListener('td:tab-shown', (event) => {
+    const panel = event.target?.closest?.('.td-tabs__panel');
     if (panel) {
       window.requestAnimationFrame(() => {
         initialize(panel);

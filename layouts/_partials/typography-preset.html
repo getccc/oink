@@ -1,6 +1,8 @@
-{{- $preset := .Params.ui.typography.preset | default "technical" -}}
-{{- $allowed := slice "technical" "system" -}}
-{{- if not (in $allowed $preset) -}}
-  {{- errorf "invalid params.ui.typography.preset %q (allowed: %s)" $preset (delimit $allowed " | ") -}}
-{{- end -}}
-{{- return $preset -}}
+{{- /* Resolve the typography preset: technical (OINK brand faces) or system
+     (the platform stack). Both compile into the same stylesheet and load no
+     runtime; an invalid value warns and falls back to technical. */ -}}
+{{- return partial "validate.html" (dict
+    "value" site.Params.ui.typography "kind" "enum"
+    "allowed" (slice "technical" "system")
+    "fallback" "technical"
+    "key" "params.ui.typography") -}}

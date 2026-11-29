@@ -18,6 +18,19 @@
 
   let origin = null;
   let backdropPressed = false;
+  let suppressRestoreFocus = false;
+
+  window.OinkSurfaceCoordinator?.register('image-zoom', (restoreFocus) => {
+    if (!dialog.open) return;
+    suppressRestoreFocus = restoreFocus === false;
+    dialog.close();
+  });
+  window.addEventListener('beforeprint', () => {
+    if (dialog.open) {
+      suppressRestoreFocus = true;
+      dialog.close();
+    }
+  });
 
   const directCaption = (image) => {
     const figure = image.closest('figure');
@@ -27,6 +40,11 @@
     );
     return caption?.textContent?.trim() || '';
   };
+
+  // `data-td-image-zoom` may carry the URL to open — the full-size original for
+  // a processed figure. Without a value the rendered image is used.
+  const zoomSource = (image) =>
+    image.dataset.tdImageZoom?.trim() || image.currentSrc || image.src;
 
   const isEligible = (image) => {
     if (!(image instanceof HTMLImageElement)) return false;
@@ -46,9 +64,11 @@
     }
 
     const alt = image.getAttribute('alt');
-    const source = image.dataset.zoomSrc?.trim() || image.currentSrc || image.src;
-    if (!alt?.trim() || !source) return false;
+    if (!alt?.trim() || !zoomSource(image)) return false;
 
+    // The theme marks everything it renders itself, Gallery fence items
+    // included; the structural checks below only cover images a site wrote as
+    // raw HTML.
     if (image.hasAttribute('data-td-image-zoom')) return true;
     const parent = image.parentElement;
     if (!parent) return false;
@@ -61,8 +81,9 @@
   };
 
   const open = (button, image) => {
+    window.OinkSurfaceCoordinator?.closeOthers('image-zoom');
     const alt = image.getAttribute('alt') || '';
-    const source = image.dataset.zoomSrc?.trim() || image.currentSrc || image.src;
+    const source = zoomSource(image);
     const caption = directCaption(image);
 
     origin = button;
@@ -74,7 +95,7 @@
     closeButton.focus({ preventScroll: true });
   };
 
-  const openLabel = dialog.dataset.openLabel?.trim();
+  const openLabel = dialog.dataset.tdOpenLabel?.trim();
   if (!openLabel) return;
   const contentImages = [
     '#td-main-content .td-content img',
@@ -86,16 +107,15 @@
     if (!isEligible(image)) return;
 
     const button = document.createElement('button');
-    const action = document.createElement('span');
     button.type = 'button';
     button.className = 'td-image-zoom__trigger';
     button.setAttribute('aria-haspopup', 'dialog');
-    action.className = 'visually-hidden';
-    action.textContent = openLabel;
+    // Keep the image description and action in the accessible name without
+    // adding hidden article text that leaks into plain or rich-text copies.
+    button.setAttribute('aria-label', `${image.alt} ${openLabel}`);
     image.setAttribute('data-td-image-zoom-ready', '');
     image.before(button);
     button.append(image);
-    button.append(action);
     button.addEventListener('click', () => open(button, image));
   });
 
@@ -114,6 +134,8 @@
     dialogImage.alt = '';
     dialogCaption.textContent = '';
     dialogCaption.hidden = true;
+    const shouldRestore = !suppressRestoreFocus;
+    suppressRestoreFocus = false;
     const active = document.activeElement;
     const mayRestore =
       !active ||
@@ -121,7 +143,7 @@
       active === document.documentElement ||
       active === dialog ||
       dialog.contains(active);
-    if (origin?.isConnected && mayRestore) origin.focus({ preventScroll: true });
+    if (shouldRestore && origin?.isConnected && mayRestore) origin.focus({ preventScroll: true });
     origin = null;
   });
 })();

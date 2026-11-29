@@ -1,3 +1,4 @@
+{{- .Store.Set "tdOutputFormat" "rss" -}}
 {{- $authorEmail := "" }}
 {{- with site.Params.author }}
   {{- if reflect.IsMap . }}
@@ -18,18 +19,19 @@
 {{- end }}
 {{- /* A blog section feed includes regular pages from all nested sections. */ -}}
 {{- $pages := .RegularPagesRecursive }}
+{{- $pages = $pages.ByDate.Reverse }}
 {{- $limit := .Site.Config.Services.RSS.Limit }}
 {{- if ge $limit 1 }}
   {{- $pages = $pages | first $limit }}
 {{- end }}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
-    <title>{{ with .Title }}{{ . }} on {{ end }}{{ .Site.Title }}</title>
+    <title>{{ if eq .Title .Site.Title }}{{ .Site.Title }}{{ else }}{{ with .Title }}{{ . }} on {{ end }}{{ .Site.Title }}{{ end }}</title>
     <link>{{ .Permalink }}</link>
-    <description>Recent content {{ with .Title }}in {{ . }} {{ end }}on {{ .Site.Title }}</description>
+    <description>Recent content {{ if ne .Title .Site.Title }}{{ with .Title }}in {{ . }} {{ end }}{{ end }}on {{ .Site.Title }}</description>
     <generator>Hugo</generator>
-    <language>{{ site.Language.Locale }}</language>
+    <language>{{ partial "language-tag.html" . }}</language>
     {{ with $authorEmail }}
       <managingEditor>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</managingEditor>
       <webMaster>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</webMaster>
@@ -38,19 +40,21 @@
       <copyright>{{ . }}</copyright>
     {{ end }}
     {{ if gt (len $pages) 0 }}
-      <lastBuildDate>{{ (index $pages.ByLastmod.Reverse 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+      {{ with (index $pages.ByLastmod.Reverse 0).Lastmod }}<lastBuildDate>{{ .Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}
     {{ end }}
     {{ with .OutputFormats.Get "RSS" }}
       {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
     {{ end }}
     {{ range $pages }}
-      {{- .Store.Set "tdOutputFormat" "rss" -}}
       {{- $description := partial "content/rss-description.html" . -}}
       <item>
         <title>{{ .Title }}</title>
         <link>{{ .Permalink }}</link>
-        <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+        {{ if not .PublishDate.IsZero }}<pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>{{ end }}
         {{ with $authorEmail }}<author>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</author>{{ end }}
+        {{- /* RSS 2.0 `author` is an address, so a per-item byline needs Dublin
+               Core. The site-level managingEditor above is untouched. */ -}}
+        {{ range partial "authors-resolve.html" . }}<dc:creator>{{ .name | transform.XMLEscape | safeHTML }}</dc:creator>{{ end }}
         <guid>{{ .Permalink }}</guid>
         <description>{{ $description | transform.XMLEscape | safeHTML }}</description>
       </item>

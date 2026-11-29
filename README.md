@@ -37,8 +37,11 @@ git push origin main
 
 ## 技术栈
 
-- [Hugo Extended](https://gohugo.io/) 0.160.1+
-- [OINK](https://github.com/pgsty/oink) 主题（本仓库为其 fork）
-- Cloudflare Pages 免费计划与默认 `pages.dev` 域名
+| 组件 | 本站配置 |
+| --- | --- |
+| 构建 | [Hugo 0.170.1](https://gohugo.io/) |
+| 主题 | 本站使用 [OINK v1.8.0](https://github.com/pgsty/oink/releases/tag/v1.8.0)，本仓库为 OINK 的 fork |
+| Locales | 本站使用简体中文（`zh-cn`）。主题语言包规格为 32 locales × 274 keys。 |
+| 托管 | Cloudflare Pages 免费计划与默认 `pages.dev` 域名 |
 
 主题及其衍生代码继续遵循仓库中的 [Apache 2.0 License](LICENSE) 与 [NOTICE](NOTICE)。

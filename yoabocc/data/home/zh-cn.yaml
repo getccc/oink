@@ -130,26 +130,3 @@ cta:
   label: 浏览全部文章
   url: blog/
   style: primary
-
-footer:
-  brand:
-    name: yoabocc
-    logo: icons/yoabocc.svg
-    tagline: 在变化中积累确定性。
-    slogan: THINK · BUILD · COMPOUND
-  columns:
-    - title: 主题
-      links:
-        - { label: AI 发展, url: /blog/ai-development/ }
-        - { label: 财富增长, url: /blog/wealth-growth/ }
-        - { label: 人生成长, url: /blog/life-growth/ }
-        - { label: 工具, url: /blog/tools/ }
-    - title: 浏览
-      links:
-        - { label: 全部文章, url: /blog/ }
-        - { label: 分类, url: /categories/ }
-        - { label: 标签, url: /tags/ }
-    - title: 连接
-      links:
-        - { label: GitHub, url: https://github.com/getccc/oink, external: true }
-        - { label: RSS, url: /blog/index.xml }

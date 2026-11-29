@@ -1,29 +1,40 @@
-{{- /* Embed a ReDoc specification. Positional: spec path/URL, extra options. */ -}}
-{{- $file := .Get 0 -}}
-{{- $url := "" -}}
-{{- $otheroptions := .Get 1 -}}
-{{- .Page.Store.Set "hasRedoc" true -}}
-
-{{- if hasPrefix $file "http" -}}
-  {{- $url = $file -}}
-{{- else if fileExists (print .Page.File.Dir $file) -}}
-  {{- $url = print .Page.Site.BaseURL .Page.File.Dir $file -}}
-{{- else -}}
-  {{- $url = print .Page.Site.BaseURL $file -}}
+{{- /* Embed a ReDoc specification. Positional: one spec path/URL. Only the
+       HTML output embeds the reader; print, Markdown, and RSS get a static
+       link to the specification and register no runtime. The component
+       styles live in assets/css/td/redoc.css, loaded beside the runtime. */ -}}
+{{- partial "content/shortcode-params.html" (dict "shortcode" . "form" "positional") -}}
+{{- $ok := true -}}
+{{- if or .IsNamedParams (ne (len .Params) 1) -}}
+  {{- warnf "shortcode %q requires exactly one positional spec path or URL at %s; rendering nothing" .Name .Position -}}
+  {{- $ok = false -}}
 {{- end -}}
-
-<style>
-  .td-redoc input { height: 64px; }
-  .td-redoc span[type="put"], .td-redoc span[type="get"],
-  .td-redoc span[type="delete"], .td-redoc span[type="post"],
-  .td-redoc span[type="options"], .td-redoc span[type="patch"],
-  .td-redoc span[type="basic"], .td-redoc span[type="link"],
-  .td-redoc span[type="head"] { border-radius: 4px; }
-  .td-redoc h2 { margin-top: 0; }
-  .td-redoc img[alt="redocly logo"] { display: none; }
-  .td-redoc a[href="https://redocly.com/redoc/"] { display: none; }
-</style>
-<div id="redoc-container" class="td-redoc">
-  <redoc spec-url="{{ $url }}" hide-hostname="true" hide-logo="true"
-    suppress-warnings="true" lazy-rendering native-scrollbars {{ $otheroptions }}></redoc>
+{{- $validated := dict "valid" false -}}
+{{- if $ok -}}
+  {{- $validated = partial "content/url.html" (dict
+    "name" .Name "parameter" "spec" "position" .Position "value" (.Get 0) "kind" "image"
+  ) -}}
+  {{- $ok = $validated.valid -}}
+{{- end -}}
+{{- if $ok -}}
+{{- $url := $validated.raw -}}
+{{- if not $validated.external -}}
+  {{- $url = urls.JoinPath .Page.Site.BaseURL (strings.TrimPrefix "/" $validated.raw) -}}
+{{- end -}}
+{{- $format := lower (.Page.Store.Get "tdOutputFormat" | default "html") -}}
+{{- if eq $format "markdown" -}}
+[{{ partial "content/markdown-escape.html" (T "ui_openapi_spec") }}]({{ partial "content/markdown-url.html" $url }})
+{{- else if eq $format "rss" -}}
+<p><a href="{{ $url }}">{{ $url }}</a></p>
+{{- else if eq $format "print" -}}
+<p class="td-redoc-print">{{ T "ui_openapi_spec" }} — <a href="{{ $url }}">{{ $url }}</a></p>
+{{- else -}}
+{{- .Page.Store.Set "hasRedoc" true -}}
+{{- $id := printf "td-redoc-%s-%s" (md5 .Page.RelPermalink | truncate 8 "") (partial "content/shortcode-ordinal.html" .) -}}
+<div id="{{ $id }}" class="td-redoc">
+  {{- $frame := partialCached "scripts/redoc-frame.html" .Page "redoc-frame" .Page.Site.BaseURL -}}
+  <iframe src="{{ $frame.RelPermalink }}?spec={{ $url | urlquery }}" title="{{ T "ui_openapi_spec" }}"
+    class="td-redoc__frame" loading="lazy" sandbox="allow-scripts allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe>
+  <p><a href="{{ $url }}">{{ T "ui_openapi_spec" }}</a></p>
 </div>
+{{- end -}}
+{{- end -}}

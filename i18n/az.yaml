@@ -1,180 +1,296 @@
+# Alert labels
+callout_caution: "Diqqət"
+callout_important: "Əhəmiyyətli"
+callout_note: "Qeyd"
+callout_tip: "Məsləhət"
+callout_warning: "Xəbərdarlıq"
+callout_success: "Uğurlu"
+callout_danger: "Təhlükə"
+callout_question: "Sual"
+callout_example: "Nümunə"
+callout_quote: "Sitat"
+callout_details: "Ətraflı məlumat"
 # UI strings. Buttons and similar.
-ui_pager_prev: Əvvəlki
-ui_pager_next: Növbəti
-ui_read_more: Daha çox oxu
-ui_search: Bu saytda axtarın...
-
-# Used in sentences such as "Posted in News"
-ui_in: daxilində
-
-# Used in sentences such as "All Tags"
-ui_all: bütün
-
+ui_pager_prev: "Əvvəlki"
+ui_pager_next: "Növbəti"
+ui_search: "Axtarış…"
+ui_search_scope: "Axtarış sahəsi"
+ui_search_scope_all: "Bütün bölmələr"
+ui_search_partial: "Qismən uyğunluq: {matched}/{total} söz"
+ui_search_partial_results: "Heç bir səhifə bütün sözlərə uyğun gəlmir; qismən uyğunluqlar göstərilir"
+ui_search_empty: "Nəticə tapılmadı"
+ui_search_loading: "Axtarış indeksi yüklənir…"
+ui_search_body_load: "Səhifə mətnində axtar ({size})"
+ui_search_body_loading: "Səhifə mətni yüklənir…"
+ui_search_results: "{count} nəticə tapıldı"
+ui_search_nav: "Hərəkət et"
+ui_search_open: "Aç"
+ui_search_close: "Bağla"
+ui_palette_actions: "Əməliyyatlar"
+ui_palette_page_actions: "Səhifə əməliyyatları"
+ui_palette_preferences: "Tənzimləmələr"
+ui_palette_commands: "Əmrlər"
+ui_palette_quick_links: "Sürətli keçidlər"
+ui_palette_no_commands: "Uyğun əmr yoxdur"
+ui_palette_choose: "Seçim edin"
+ui_palette_action_failed: "Əməliyyat tamamlanmadı"
+ui_palette_pages: "Səhifələr"
+ui_palette_index_unavailable: "Səhifə indeksi əlçatan deyil; əməliyyatlar yenə də işləyir"
+ui_sidebar_nav: "Bölmə naviqasiyası"
+ui_heading_self_link: "Bu başlığa keçid"
+ui_field_self_link: "Bu sahəyə keçid"
+ui_preview_source: "Markdown"
+ui_preview_rendered: "Göstərilən"
+ui_main_nav: "Əsas naviqasiya"
+ui_home: "Əsas səhifə"
+ui_sidebar_expand: "Yan paneli genişləndir"
+ui_sidebar_collapse: "Yan paneli yığ"
+ui_drawer_open: "Naviqasiyanı aç"
+ui_drawer_close: "Naviqasiyanı bağla"
+ui_root_menu_label: "Bölmə seç"
+ui_tags_title: "Etiketlər"
+ui_tag_title: "Etiket"
+ui_categories_title: "Kateqoriyalar"
+ui_category_title: "Kateqoriya"
+ui_modules_title: "Modullar"
+ui_module_title: "Modul"
+ui_authors_title: "Müəlliflər"
+ui_author_title: "Müəllif"
+ui_taxonomy_pages:
+  one: '{{ . }} səhifə'
+  other: '{{ . }} səhifə'
+ui_taxonomies_title: 'Taksonomiyalar'
+ui_theme_toggle: "Rəng mövzusunu dəyiş"
+ui_theme_auto: "Sistem"
+ui_theme_light: "Açıq"
+ui_theme_dark: "Tünd"
+ui_appearance: "Görünüş"
+ui_appearance_style: "Üslub"
+ui_appearance_mode: "Rəng"
+ui_appearance_close: "Görünüş tənzimləmələrini bağla"
+ui_appearance_unsaved: "Brauzeriniz tənzimləmələri yadda saxlamır, ona görə də bu seçim yalnız bu səhifədə qüvvədədir."
+ui_preset_default: "Standart"
+ui_preset_paper: "Paper"
+ui_preset_slate: "Slate"
+ui_preset_ink: "Ink"
+ui_preset_terminal: "Terminal"
+ui_preset_news: "News"
+ui_preset_github: "GitHub"
+ui_toc_hide: "Mündəricatı gizlət"
+ui_toc_show: "Mündəricatı göstər"
+ui_language_select: "Dil seç"
+ui_language_switch: "Dili dəyiş"
+ui_skip_to_content: "Məzmuna keç"
+ui_page_actions: "Əməliyyatlar"
+ui_open_in_chatgpt: "ChatGPT-də aç"
+ui_open_in_claude: "Claude-da aç"
+ui_open_in_prompt: "%s mənbəsini oxuyun ki, onun haqqında sual verə bilim."
+ui_copy_markdown: "Markdown-u kopyala"
+ui_copy_success: "Markdown kopyalandı"
+ui_copy_error: "Markdown-u kopyalamaq mümkün olmadı"
+ui_share: "Paylaş"
+ui_share_email: "E-poçt"
+ui_copy_link: "Keçidi kopyala"
+ui_copy_link_success: "Keçid kopyalandı"
+ui_copy_link_error: "Keçidi kopyalamaq mümkün olmadı"
+ui_code_copy_label: "Kodu kopyala"
+ui_code_copied: "Kopyalandı"
+ui_code_copy_error: "Kopyalama uğursuz oldu"
+ui_code_show_all: "Bütün {{ .Count }} sətri göstər"
+ui_code_collapse: "Kodu daralt"
+ui_tabs_label: "Vərəqlər"
+ui_pricing_featured: "Tövsiyə olunur"
+ui_pricing_included: "Daxildir"
+ui_pricing_excluded: "Daxil deyil"
+ui_marquee_pause: "Hərəkəti dayandır"
+ui_kbd_with: "ilə"
+ui_single_key_shortcuts: Qısayolları aktivləşdir
+ui_keyboard_shortcuts: "Qısayol bələdçisi"
+ui_shortcut_tree_move: "Yan paneldə hərəkət et"
+ui_shortcut_tree_toggle: "Bölməni daralt və ya genişləndir"
+ui_shortcut_tree_open: "Fokusdakı səhifəni aç"
+ui_shortcut_page_move: "Əvvəlki və ya növbəti səhifə"
+ui_shortcut_search: "Axtarış"
+ui_shortcut_commands: "Əmr palitrası"
+ui_shortcut_reading_mode: "Zen rejimi"
+ui_shortcut_language: "Dil dəyişdir"
+ui_shortcut_theme: "Rəng rejimini dəyiş"
+ui_shortcut_style: "Üslubu dəyiş"
+ui_shortcut_route: "Bölməni dəyiş"
+ui_shortcut_group_navigation: "Naviqasiya"
+ui_shortcut_group_actions: "Əməliyyatlar"
+ui_shortcut_group_view: "Görünüş"
+ui_shortcut_heading_move: "Əvvəlki və ya növbəti başlıq"
+ui_shortcut_version: "Versiyanı dəyiş"
+ui_shortcut_history: "Baxış tarixçəsi"
+ui_shortcut_home: "Əsas səhifəyə keç"
+ui_shortcut_expand_all: "Hamısını daralt və ya genişləndir"
+ui_shortcut_page_width: "Səhifə eni"
+ui_history_search: "Baxış tarixçəsində axtar"
+ui_history_empty: "Hələ baxış tarixçəsi yoxdur"
+ui_history_clear: "Tarixçəni təmizlə"
+ui_history_cleared: "Baxış tarixçəsi təmizləndi"
+ui_history_remove: "Sil"
+ui_history_removed: "Tarixçədən silindi"
+ui_page_annotation: "Səhifə məlumatı"
+ui_backlinks: "Geriyə keçidlər"
+ui_backlinks_more: "Daha {{ . }} göstər"
+ui_field_required: "tələb olunur"
+ui_action_unavailable: "mövcud deyil"
+ui_image_zoom_dialog: "Şəkil ön baxışı"
+ui_image_zoom_open: "Şəkil ön baxışını aç"
+ui_image_zoom_close: "Şəkil ön baxışını bağla"
+ui_diagram_expand: "Diaqramı böyüt"
+ui_diagram_zoom_dialog: "Diaqram ön baxışı"
+ui_diagram_zoom_close: "Diaqram ön baxışını bağla"
+ui_diagram_zoom_in: "Yaxınlaşdır"
+ui_diagram_zoom_out: "Uzaqlaşdır"
+ui_diagram_error: "Diaqram göstərilə bilmədi"
+ui_diagram_fit: Pəncərəyə sığdır
+ui_diagram_download: SVG endir
+ui_diagram_download_started: SVG endirməsi istəndi
+ui_diagram_download_error: SVG endirilə bilmədi
+ui_print_page: "Bu səhifəni çap et"
+ui_sidebar_expand_section: "Bölməni genişləndir"
+ui_sidebar_collapse_section: "Bölməni daralt"
+ui_asciinema_timer: "Oynatma vaxtı"
+ui_openapi_spec: "OpenAPI spesifikasiyası"
+ui_release_view: "Buraxılışa bax"
+ui_release_source: "Mənbə"
+ui_release_released: "Buraxılıb"
+ui_assets_file: "Fayl"
+ui_assets_checksum: "Yoxlama cəmi"
+ui_assets_copy: "Yoxlama cəmini kopyala"
+ui_assets_copied: "Kopyalandı"
+ui_assets_copy_all: "Bütün yoxlama cəmlərini kopyala"
+ui_assets_download: "Faylı endir"
+ui_download_channels: "Endirmə kanalları"
+ui_download_unpublished: "Buraxılış gözlənilir"
+ui_list_separator: ", "
+ui_blog_index_toggle: "Düzümü dəyiş"
 # Footer text
-footer_all_rights_reserved: Bütün Hüquqlar Qorunur
-
-footer_privacy_policy: Məxfilik Siyasəti
-
-# Post (blog, articles etc.)
-post_byline_by: tərəfindən
-post_created: Yaradıldı
-post_last_mod: Son redaktə
-post_edit_this: Bu səhifəni redaktə edin
-post_view_this: Səhifənin mənbəyini görüntülə
-post_create_child_page: Alt səhifə yaradın
-post_create_issue: Sənəd mövzusu yaradın
-post_create_project_issue: Layihə mövzusu yaradın
-post_posts_in: Yazılar daxilində
-post_reading_time: dəqiqə oxuma
-post_less_than_a_minute_read: 1 dəqiqədən az
-
+footer_all_rights_reserved: "Bütün Hüquqlar Qorunur"
+ui_footer_collapse: "Altbilgi keçidlərini gizlət"
+ui_footer_expand: "Altbilgi keçidlərini göstər"
+# Post (blog, article, etc.)
+post_last_mod: "Son redaktə"
+post_upstream: "{{ .work }}, {{ .copyright }}, {{ .license }} lisenziyası ilə. Bax: {{ .notice }}."
+post_upstream_adapted: "{{ .work }} əsasında uyğunlaşdırılıb, {{ .copyright }}, {{ .license }} lisenziyası ilə. Bax: {{ .notice }} və {{ .history }}."
+post_upstream_adapted_plain: "{{ .work }} əsasında uyğunlaşdırılıb, {{ .copyright }}, {{ .license }} lisenziyası ilə. Bax: {{ .notice }}."
+post_upstream_notice: "mənbə göstərilməsi"
+post_upstream_history: "dəyişiklik tarixçəsi"
+post_translated: "Bu səhifə tərcümədir; {{ .original }} əsas götürülür."
+post_translated_original: "orijinal mətn"
+post_edit_this: "Bu səhifəni redaktə et"
+post_view_markdown: "Markdown-a bax"
+post_create_child_page: "Alt səhifə yarat"
+post_create_issue: "Sənəd problemi bildir"
+post_create_project_issue: "Layihə problemi bildir"
+# One sentence per language rather than fragments joined in a template.
+post_meta_by_in: "{{ .Authors }} tərəfindən · {{ .Section }} bölməsində"
+post_meta_in: "{{ .Section }} bölməsində"
+post_reading_time: "dəqiqəlik oxunuş"
+post_less_than_a_minute_read: "1 dəqiqədən az"
+post_word_count: "{{ .Count }} söz"
+post_reading_minutes: "{{ .Minutes }} dəqiqə"
+post_read_original: "Orijinalı oxu"
 # Print support
-print_printable_section: Bu bölmə çap üçün uyğundur.
-print_click_to_print: Çap etmək üçün klikləyin
-print_show_regular: Bu səhifənin adi görünüşünə qayıdın
-print_entire_section: Bütün bölməni çap edin
-
-# Community
-community_join: >-
-  {{ .Site.Title }} icmasına qoşulun
-community_introduce: >-
-  {{ .Site.Title }} hər kəsin istifadə edə biləcəyi, inkişaf etdirə biləcəyi və
-  zövq ala biləcəyi açıq mənbəli bir layihədir. Bizə qoşulmağınızı çox istərdik!
-  Budur iştirak etməyin və layihə haqqında məlumat əldə etməyin bir neçə yolu.
-community_learn: Öyrənin və Bağlanın
-community_using: >-
-  {{ .Site.Title }} istifadə edirsiniz və ya istifadə etmək fikrindəsiniz? Daha
-  çox məlumatı buradan əldə edə bilərsiniz:
-community_develop: İnkişaf etdirin və Töhfə verin
-community_contribute: >-
-  Əgər {{ .Site.Title }}-a daha çox töhfə vermək istəyirsinizsə, bizə burada
-  qoşulun:
-community_how_to: >-
-  {{ .Site.Title }}-a necə töhfə verməyi bizim
-community_guideline: >-
-  Töhfə Təlimatlarımız
-
+print_printable_section: "Bu, bölmənin çoxsəhifəli çap görünüşüdür."
+print_click_to_print: "Çap etmək üçün klikləyin"
+print_show_regular: "Bu səhifənin adi görünüşünə qayıdın"
+print_entire_section: "Bütün bölməni çap et"
 # Feedback
-feedback_title: Rəy
-feedback_question: Bu səhifə sizin üçün faydalı oldu?
-feedback_positive: Bəli
-feedback_negative: Xeyr
-
-# Explicit English fallbacks for untranslated OINK UI strings.
-# Replace these values with reviewed translations when available.
-caution: Caution
-important: Important
-note: Note
-tip: Tip
-warning: Warning
-
-# UI strings. Buttons and similar.
-ui_search_empty: No results found
-ui_search_loading: Loading search index…
-ui_search_results: '{count} results found'
-ui_search_nav: Navigate
-ui_search_open: Open
-ui_search_close: Close
-ui_palette_pages: Pages
-ui_palette_index_unavailable: Page index unavailable; actions still work
-ui_palette_action_failed: Action could not be completed
-ui_palette_choose: Choose an option
-ui_palette_no_commands: No matching commands
-ui_palette_quick_links: Quick links
-ui_palette_actions: Actions
-ui_palette_commands: Commands
-ui_palette_preferences: Preferences
-ui_palette_page_actions: Page actions
-ui_palette_empty_query: Quick links and actions
-ui_sidebar_nav: Section navigation
-ui_main_nav: Main navigation
-ui_home: Home
-ui_sidebar_expand: Expand sidebar
-ui_sidebar_collapse: Collapse sidebar
-ui_drawer_open: Open navigation
-ui_drawer_close: Close navigation
-ui_root_menu_label: Choose section
-ui_tags_title: Tags
-ui_tag_title: Tag
-ui_categories_title: Categories
-ui_category_title: Category
-ui_theme_toggle: Toggle color theme
-ui_language: Language
-ui_theme: Theme
-ui_theme_auto: Follow system
-ui_theme_light: Light
-ui_theme_dark: Dark
-ui_toc_hide: Hide table of contents
-ui_toc_show: Show table of contents
-ui_language_select: Choose language
-ui_language_switch: Switch language
-ui_details: Details
-ui_skip_to_content: Skip to content
-ui_page_actions: Actions
-ui_copy_markdown: Copy Markdown
-ui_copy_success: Markdown copied
-ui_copy_error: Could not copy Markdown
-ui_print_page: Print this page
-ui_sidebar_expand_section: Expand section
-ui_sidebar_collapse_section: Collapse section
-ui_doc_carousel: Document carousel
-ui_carousel_previous: Previous card
-ui_carousel_next: Next card
-ui_asciinema_timer: Playback time
-
-# Used in sentences such as "Posted in News"
-post_upstream_attribution: Upstream source and attribution
-post_downstream_modified:
-  This page includes downstream modifications by {{ .Site.Title }}.
-post_view_markdown: View Markdown
-toc_on_this_page: Content
-toc_top_of_page: Top of page
-
+feedback_question: "Bu səhifə faydalı oldumu?"
+feedback_positive: "Bəli"
+feedback_negative: "Xeyr"
+feedback_thanks: "Təşəkkür edirik! Rəyiniz bu səhifəni təkmilləşdirməyimizə kömək edir."
+feedback_reason_prompt: "Nə mane oldu? (ixtiyari)"
+feedback_reason_missing: "Çatışmayan məlumat"
+feedback_reason_outdated: "Yanlış və ya qeyri-aktual"
+feedback_reason_failed: "Addımlar işləmədi"
+feedback_reason_unclear: "Anlaşılması çətindir"
+feedback_details: "Şərhlərə ətraflı məlumat əlavə edin"
+feedback_change: "Cavabı dəyişdir"
+# Table of contents
+toc_on_this_page: "Bu səhifədə"
 # Error pages
-error_404_title: Page not found
-error_404_body: >-
-  Sorry, this page does not exist. Try starting again from the home page.
-error_404_home: Go to the home page
-
-# Explicit English fallbacks for untranslated OINK UI strings.
-# Replace these values with reviewed translations when available.
-ui_code_copy: Copy
-ui_code_copy_label: Copy code
-ui_code_copied: Copied
-ui_code_copy_error: Copy failed
-ui_code_show_all: Show all {{ .Count }} lines
-ui_code_collapse: Collapse code
-ui_code_group_label: Code examples
-ui_kbd_with: with
-ui_field_required: required
-ui_action_unavailable: unavailable
-ui_field_default: default
-
-# Explicit English fallbacks for untranslated OINK UI strings.
-# Replace these values with reviewed translations when available.
-ui_open_in_chatgpt: Open in ChatGPT
-ui_open_in_claude: Open in Claude
-ui_open_in_prompt: Read from %s so I can ask questions about it.
-
-# Explicit English fallbacks for untranslated OINK UI strings.
-# Replace these values with reviewed translations when available.
-ui_image_zoom_dialog: Image preview
-ui_image_zoom_open: Open image preview
-ui_image_zoom_close: Close image preview
-
-# Explicit English fallbacks for untranslated OINK UI strings.
-# Replace these values with reviewed translations when available.
-version_banner_archived: >-
-  Version {{ .Version }} of the documentation is no longer actively maintained.
-  The site that you are currently viewing is an archived snapshot.
-version_banner_latest: For up-to-date documentation, see the {{ .Link }}.
-version_banner_latest_link: latest version
-
+error_404_title: "Səhifə tapılmadı"
+error_404_body: "Təəssüf ki, bu səhifə mövcud deyil. Əsas səhifədən yenidən başlayın."
+error_404_home: "Əsas səhifəyə keçin"
+# Version banner
+version_banner_archived: "Sənədlərin {{ .Version }} versiyası artıq aktiv dəstəklənmir. İndi baxdığınız sayt arxivləşdirilmiş nüsxədir."
+version_banner_latest: "Aktual sənədlər: {{ .Link }}."
+version_banner_latest_link: "ən son versiya"
 # Comments
-comments_noscript: JavaScript is required to load comments.
-comments_noscript_link: View discussions on GitHub.
+comments_title: "Şərhlər"
+comments_error: "Şərhlər yüklənə bilmədi."
+comments_noscript: "Şərhləri yükləmək üçün JavaScript lazımdır."
+comments_noscript_link: "GitHub-dakı müzakirələrə baxın."
+# LLM page actions
+ui_open_in_prompt_label: "Bu səhifə haqqında soruş"
+ui_view_history: "Redaktə tarixçəsinə bax"
+ui_table_scroll: "Sürüşdürülə bilən cədvəl"
+ui_table_expand: "Cədvəli genişləndir"
+ui_table_reader: "Cədvəl oxuyucusu"
+ui_table_reader_scroll: "Cədvəl məzmunu, üfüqi və şaquli sürüşdürün"
+ui_filetree_divider: "Fayl ağacının yanındakı şərh sütununun ölçüsünü dəyiş"
+book_figure: "Şəkil"
+book_table: "Cədvəl"
+book_equation: "Tənlik"
+book_example: "Nümunə"
+book_toc: "Kitabın mündəricatı"
+book_draft: "Qaralama"
+book_draft_notice: "Bu fəsil hələ də redaktə olunur."
+contributors_count: "töhfə verən"
+# Article series
+ui_series_title: "Seriya"
+ui_series_part: "Hissə {{ .Part }} / {{ .Total }}"
+# Markdown output
+markdown_llms_index: "LLMS indeksi:"
+markdown_section_pages: "Bölmə səhifələri:"
+markdown_backlinks: "Geriyə keçidlər:"
 
-# Explicit English fallbacks for untranslated OINK UI strings.
-# Replace these values with reviewed translations when available.
-ui_open_in_prompt_label: Ask about this page
-ui_view_history: View edit history
+# Expo icon tooltips and accessible names.
+ui_expo_layout: "Şəkil düzümü"
+ui_expo_wall: "Şəkil divarı"
+ui_expo_cards: "Şəkil kartları"
+ui_expo_seamless: "Boşluqsuz divar"
+ui_expo_size: "Şəkil ölçüsü"
+ui_expo_fit: "Orijinal ölçü və ya uyğunlaşdırma"
+ui_expo_expand: "Görünüşə sığdıraraq böyüt"
+ui_expo_original: "Orijinal şəkli aç"
+ui_expo_locate: "Albomda yerini göstər"
+ui_expo_play: "Animasiyaları oynat"
+ui_expo_pause: "Animasiyaları dayandır"
+ui_expo_prev: "Əvvəlki şəkil"
+ui_expo_next: "Növbəti şəkil"
+
+# Translation comparison reader
+ui_compare_view: 'İkili görünüş'
+ui_compare_sync: "Sinxron"
+ui_compare_sync_approximate: 'Bəzi başlıqlar iki səhifə arasında fərqlənir, ona görə də uyğun başlıqlar arasındakı mövqelər təxminidir.'
+ui_compare_sync_progress: 'Səhifələri uyğunlaşdıra biləcək ortaq başlıq yoxdur, ona görə də sinxronlaşdırma bütün sənəd üzrə oxuma irəliləyişini izləyir.'
+ui_compare_sync_unavailable: 'Başlıqlar təkrarlandığı və ya ardıcıllığı pozulduğu üçün sinxronlaşdırma əlçatan deyil.'
+ui_shortcut_compare: 'İkili görünüşü aç'
+ui_compare_error: "Bu səhifəni yükləmək mümkün olmadı."
+ui_compare_loading: 'Yüklənir…'
+ui_compare_retry: 'Yenidən cəhd et'
+
+ui_pagination: Səhifələr üzrə naviqasiya
+ui_breadcrumb: Naviqasiya yolu
+ui_nav_more: "Daha çox naviqasiya"
+
+ui_video_play: "Videonu oynat"
+ui_video_open: "Video saytında aç"
+ui_media_play: "Oynat"
+ui_media_pause: "Fasilə"
+ui_media_seek: "Oxutma mövqeyi"
+ui_media_speed: "Oxutma sürəti"
+ui_media_captions: "Altyazılar"
+ui_media_mute: "Səsi bağla"
+ui_media_volume: "Səs"
+ui_media_fullscreen: "Tam ekran"
+ui_social_view_original: "Orijinala bax"
+ui_map_label: "Xəritə"
+ui_map_open_osm: "OpenStreetMap-də aç"
+ui_map_load: "Xəritəni yüklə"

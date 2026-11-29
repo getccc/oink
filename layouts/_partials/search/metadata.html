@@ -30,13 +30,20 @@
 {{- if not $icon -}}
   {{- $icons := dict
     "docs" "fa-solid fa-book"
+    "book" "fa-solid fa-book-open"
     "blog" "fa-solid fa-blog"
     "swagger" "fa-solid fa-code"
+    "expo" "fa-solid fa-images"
   -}}
   {{- $icon = index $icons $type | default (index $icons $root) | default "fa-solid fa-file-lines" -}}
 {{- end -}}
 {{- $keywords := $page.Params.search_keywords | default (slice) -}}
 {{- if not (reflect.IsSlice $keywords) }}{{ $keywords = slice $keywords }}{{ end -}}
+{{- $extraKeywords := partial "hooks/search-keywords-extra.html" $page | default (slice) -}}
+{{- if not (reflect.IsSlice $extraKeywords) -}}
+  {{- warnf "hooks/search-keywords-extra.html must return an array for %s; ignoring the extra keywords" $page.Path -}}
+{{- end -}}
+{{- range $extraKeywords }}{{ $keywords = $keywords | append . }}{{ end -}}
 {{- $normalizedKeywords := slice -}}
 {{- range $keywords -}}
   {{- $keyword := strings.TrimSpace (printf "%v" .) -}}

@@ -1,11 +1,18 @@
 {
   "schema": 1,
-  "generated": "2026-08-12",
+  "generated": "2026-11-28",
   "hash": "sha256",
   "trees": [
-    {"path": "assets/third_party", "files": 228, "sha256": "794a5f82ea3a650bba7341a8ef0def0c408fc47d0701ad4fc3c04f714853e5a4"},
-    {"path": "assets/js/third_party", "files": 1, "sha256": "ac21e64c5c17db79d37d0a3149cdc4489879e730e3cb360180eb8cf7b0041d27"},
-    {"path": "static/webfonts", "files": 30, "sha256": "41e4fc358e77d4d6e542c97db9a71cfe475911c5a63ade9998f6c7f7db3e2738"}
+    {
+      "path": "assets/third_party",
+      "files": 131,
+      "sha256": "bebaa6c3d82905d89f831220cf967ec90477875a4b789faf2d42f56c9433bdc0"
+    },
+    {
+      "path": "static/webfonts",
+      "files": 33,
+      "sha256": "7f9841fe745d0f0036bcb7d48863ffec4ff31ad4eece5f77e99f9c9037e37722"
+    }
   ],
   "dependencies": [
     {
@@ -13,47 +20,195 @@
       "version": "5.3.8",
       "source": "https://registry.npmjs.org/bootstrap/-/bootstrap-5.3.8.tgz",
       "license": "MIT",
-      "licenseFiles": ["assets/third_party/bootstrap/LICENSE"],
+      "licenseFiles": [
+        "assets/third_party/bootstrap/LICENSE"
+      ],
       "artifacts": [
-        {"path": "assets/third_party/bootstrap/scss/bootstrap.scss", "sha256": "1d0ce002e4cc698d712589fbf9eaf02a0690284526d71ca4d78afe417204ab0d"},
-        {"path": "assets/third_party/bootstrap/dist/css/bootstrap.rtl.min.css", "sha256": "b9048c83571ab73da54395b6b307219f9eb9c5447f4f8edb17a069eb0f19465a"},
-        {"path": "assets/third_party/bootstrap/dist/js/bootstrap.bundle.js", "sha256": "69566344cf5722be51acbc90fdb26c24eb01cc1c153f738b16b2fa87ccd3b510"}
-      ]
-    },
-    {
-      "name": "@popperjs/core",
-      "version": "2.11.8",
-      "source": "https://registry.npmjs.org/@popperjs/core/-/core-2.11.8.tgz",
-      "license": "MIT",
-      "licenseFiles": ["assets/third_party/bootstrap/LICENSE.popper"],
-      "artifacts": [
-        {"path": "assets/third_party/bootstrap/dist/js/bootstrap.bundle.js", "sha256": "69566344cf5722be51acbc90fdb26c24eb01cc1c153f738b16b2fa87ccd3b510"}
+        {
+          "path": "assets/third_party/bootstrap/dist/css/bootstrap.rtl.min.css",
+          "sha256": "b9048c83571ab73da54395b6b307219f9eb9c5447f4f8edb17a069eb0f19465a"
+        }
       ]
     },
     {
       "name": "@fortawesome/fontawesome-free",
-      "version": "6.7.2",
-      "source": "https://registry.npmjs.org/@fortawesome/fontawesome-free/-/fontawesome-free-6.7.2.tgz",
+      "version": "7.3.1",
+      "source": "https://registry.npmjs.org/@fortawesome/fontawesome-free/-/fontawesome-free-7.3.1.tgz",
       "license": "CC-BY-4.0 AND OFL-1.1 AND MIT",
-      "licenseFiles": ["assets/third_party/Font-Awesome/LICENSE.txt"],
+      "licenseFiles": [
+        "assets/third_party/Font-Awesome/LICENSE.txt"
+      ],
       "artifacts": [
-        {"path": "assets/third_party/Font-Awesome/scss/fontawesome.scss", "sha256": "3e751a5d7f3cb0bac9f5efc5b03072fc915632fc8ed1d3cf7a9e1a749ee8df72"},
-        {"path": "assets/third_party/Font-Awesome/scss/regular.scss", "sha256": "97b0d92dbdaf5a3883f86124250ac308a28e91355f63ccefd9b07c6a25cae663"},
-        {"path": "static/webfonts/fa-solid-900.woff2", "sha256": "aa75998623a391e61c6901794ace832e3ecdd288b56d608f21bea0411acc0b8e"},
-        {"path": "static/webfonts/fa-regular-400.woff2", "sha256": "e3456d1283b9d75337a773dfd147bf908fd02c01b4bf48576d8603a69b13cbe5"},
-        {"path": "static/webfonts/fa-regular-400.ttf", "sha256": "54cf6086f7bb21f9d072ad494a19b4681fa516dd0a14cee52da01d3651a913a3"}
+        {
+          "path": "assets/third_party/Font-Awesome/css/fontawesome.css",
+          "sha256": "f84ea100b8bf5267f160dc5dcc6bc7563fe790e8bb98329342fdb747b63e0824"
+        },
+        {
+          "path": "assets/third_party/Font-Awesome/css/solid.css",
+          "sha256": "f9fb16c11d615f05a810deb12090ee8c7acd828e88edddb1286dacccc9760a65"
+        },
+        {
+          "path": "assets/third_party/Font-Awesome/css/regular.css",
+          "sha256": "1dce7e3c97c033e7e8ee6f7721f6812a273d4d57a8639744d51f9f079759ad4a"
+        },
+        {
+          "path": "assets/third_party/Font-Awesome/css/brands.css",
+          "sha256": "af2e900661ff931a30d0577eab72817cc175c7b6ca37e846c7e1dd54303f361e"
+        },
+        {
+          "path": "static/webfonts/fa-solid-900.woff2",
+          "sha256": "24e5fae26b41c08b2df81c91669f5aaae71d81a84a4713fc56b5c621b78dd456"
+        },
+        {
+          "path": "static/webfonts/fa-regular-400.woff2",
+          "sha256": "f4722d10b9e1b41eefe3b51a026312ee1970edb7782f94b0080d3d475945734c"
+        },
+        {
+          "path": "static/webfonts/fa-brands-400.woff2",
+          "sha256": "ff66d1cfb67dbe3da432bbe36572cabfa4eef0e591303c2cba111474ba1d15bc"
+        }
       ]
     },
     {
-      "name": "@fontsource-variable/open-sans",
+      "name": "@fontsource-variable/inter",
       "version": "5.3.0",
-      "source": "https://registry.npmjs.org/@fontsource-variable/open-sans/-/open-sans-5.3.0.tgz",
+      "source": "https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.0.tgz",
       "license": "OFL-1.1",
-      "licenseFiles": ["assets/third_party/open-sans/LICENSE"],
+      "licenseFiles": [
+        "assets/third_party/inter/LICENSE"
+      ],
       "artifacts": [
-        {"path": "assets/third_party/open-sans/_normal.scss", "sha256": "4c5cb06dcb4ce897bb9af24e41e29a10dab1098652fb94c9a275b19f8ebf3b5b"},
-        {"path": "assets/third_party/open-sans/_italic.scss", "sha256": "748d13e2b46f24dbde68abfc4e393458213f7a15bdb799504194babd8c3536d7"},
-        {"path": "static/webfonts/open-sans/open-sans-latin-wght-normal.woff2", "sha256": "d8e4fe0452aa2076429a9bb5d8757d00a994dd95986cf950e9a1a371b9a072a0"}
+        {
+          "path": "assets/third_party/inter/normal.css",
+          "sha256": "9d9ac8de09b9e10a05c6c497aca17149212752f915370a3d9986b8c7b9b66a7d"
+        },
+        {
+          "path": "assets/third_party/inter/italic.css",
+          "sha256": "99378a348900351b0ff175c42e9ac86db12cd6b0db335faf0eef293af1122f8c"
+        },
+        {
+          "path": "static/webfonts/inter/inter-cyrillic-ext-wght-italic.woff2",
+          "sha256": "39689184132e9fba8fb1066f429125d14445352a566f47f4edcae7c3c90e486d"
+        },
+        {
+          "path": "static/webfonts/inter/inter-cyrillic-ext-wght-normal.woff2",
+          "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd"
+        },
+        {
+          "path": "static/webfonts/inter/inter-cyrillic-wght-italic.woff2",
+          "sha256": "47d42151dff6d13f1c2b9a1f278290f625593c1f01c89612ee4ae7f063167f7a"
+        },
+        {
+          "path": "static/webfonts/inter/inter-cyrillic-wght-normal.woff2",
+          "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075"
+        },
+        {
+          "path": "static/webfonts/inter/inter-greek-ext-wght-italic.woff2",
+          "sha256": "787fc783f35c913334445a7c4502bb272f94a8328426578776eac5e4ebd03ba1"
+        },
+        {
+          "path": "static/webfonts/inter/inter-greek-ext-wght-normal.woff2",
+          "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190"
+        },
+        {
+          "path": "static/webfonts/inter/inter-greek-wght-italic.woff2",
+          "sha256": "29e273a42cac8240f37fbdd94c684f8a255e61c8076942d9b8f18a0e2c014991"
+        },
+        {
+          "path": "static/webfonts/inter/inter-greek-wght-normal.woff2",
+          "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6"
+        },
+        {
+          "path": "static/webfonts/inter/inter-latin-ext-wght-italic.woff2",
+          "sha256": "71254244ccb1ec21e14db3480fef6f6826d1136dc4aca1c7d3ca7ce31294fcce"
+        },
+        {
+          "path": "static/webfonts/inter/inter-latin-ext-wght-normal.woff2",
+          "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956"
+        },
+        {
+          "path": "static/webfonts/inter/inter-latin-wght-italic.woff2",
+          "sha256": "7291b5970da2237441273c03b424a504b70b18f09791473fab99687dcc314720"
+        },
+        {
+          "path": "static/webfonts/inter/inter-latin-wght-normal.woff2",
+          "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+        },
+        {
+          "path": "static/webfonts/inter/inter-vietnamese-wght-italic.woff2",
+          "sha256": "1991ed5832eb07f7523f22a843ca9a8aa83c51c8e87062ce77794855d2f5dee8"
+        },
+        {
+          "path": "static/webfonts/inter/inter-vietnamese-wght-normal.woff2",
+          "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2"
+        }
+      ]
+    },
+    {
+      "name": "@fontsource-variable/ibm-plex-sans",
+      "version": "5.3.0",
+      "source": "https://registry.npmjs.org/@fontsource-variable/ibm-plex-sans/-/ibm-plex-sans-5.3.0.tgz",
+      "license": "OFL-1.1",
+      "licenseFiles": [
+        "assets/third_party/ibm-plex-sans/LICENSE"
+      ],
+      "artifacts": [
+        {
+          "path": "assets/third_party/ibm-plex-sans/normal.css",
+          "sha256": "ead587ff3b60a6258d34770798ffab5dfb4218cc96e0ac2f884d5790289fcd15"
+        },
+        {
+          "path": "assets/third_party/ibm-plex-sans/italic.css",
+          "sha256": "53386f65dc147e4d1f2e12d6292389f261466766ee3f58a23163d6c9d97d1bee"
+        },
+        {
+          "path": "static/webfonts/ibm-plex-sans/ibm-plex-sans-cyrillic-ext-wght-italic.woff2",
+          "sha256": "a2d42695992c09c9ea546a48cbcae7b7d140d0e8e163c7cccf0e9bc86c54b5b3"
+        },
+        {
+          "path": "static/webfonts/ibm-plex-sans/ibm-plex-sans-cyrillic-ext-wght-normal.woff2",
+          "sha256": "7d0037a170882a49e65a45c38ef195237bb07b1cc791d078379f0ac0d7ae1935"
+        },
+        {
+          "path": "static/webfonts/ibm-plex-sans/ibm-plex-sans-cyrillic-wght-italic.woff2",
+          "sha256": "e71db60f3419842ad61305fcb22100fc0ea34f6aaa98d1f028de948751f08d88"
+        },
+        {
+          "path": "static/webfonts/ibm-plex-sans/ibm-plex-sans-cyrillic-wght-normal.woff2",
+          "sha256": "9409ee21811f0f5272b7e1d828fe8838005b0573481ef906e7e55b63f6610ab0"
+        },
+        {
+          "path": "static/webfonts/ibm-plex-sans/ibm-plex-sans-greek-wght-italic.woff2",
+          "sha256": "f1fae68d3ec66f93b54f951d1b1e3ff91250d0201c74d0904b9b76f842b6dcb1"
+        },
+        {
+          "path": "static/webfonts/ibm-plex-sans/ibm-plex-sans-greek-wght-normal.woff2",
+          "sha256": "f598dd0700f155e2facfaa8ecfacace397d4c2c153e9ce37ab7ad310e8505bc2"
+        },
+        {
+          "path": "static/webfonts/ibm-plex-sans/ibm-plex-sans-latin-ext-wght-italic.woff2",
+          "sha256": "bf44b77cc751203b2f0ce95c048a9d8f984313f84b58106c7c4410ca50314016"
+        },
+        {
+          "path": "static/webfonts/ibm-plex-sans/ibm-plex-sans-latin-ext-wght-normal.woff2",
+          "sha256": "d160e20920ae4d6556518d352d3af27a74e9b0de3d8fe17b1c1044fc75aa2f81"
+        },
+        {
+          "path": "static/webfonts/ibm-plex-sans/ibm-plex-sans-latin-wght-italic.woff2",
+          "sha256": "4363757d2695c7633f98472855849f7c30528eba869d7968ee35b58c87cf14c1"
+        },
+        {
+          "path": "static/webfonts/ibm-plex-sans/ibm-plex-sans-latin-wght-normal.woff2",
+          "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+        },
+        {
+          "path": "static/webfonts/ibm-plex-sans/ibm-plex-sans-vietnamese-wght-italic.woff2",
+          "sha256": "7077db90dd878de58b87c5d6762658b04ab940e644104211945b58203856a9ca"
+        },
+        {
+          "path": "static/webfonts/ibm-plex-sans/ibm-plex-sans-vietnamese-wght-normal.woff2",
+          "sha256": "73e7f7b1c980416ae0c2461268b14c7cfcce0668e683dc43fbb11a82a227b9f2"
+        }
       ]
     },
     {
@@ -61,9 +216,14 @@
       "version": "5.3.0",
       "source": "https://registry.npmjs.org/@fontsource/chakra-petch/-/chakra-petch-5.3.0.tgz",
       "license": "OFL-1.1",
-      "licenseFiles": ["assets/third_party/chakra-petch/LICENSE"],
+      "licenseFiles": [
+        "assets/third_party/chakra-petch/LICENSE"
+      ],
       "artifacts": [
-        {"path": "static/webfonts/brand/chakra-petch-latin-700-normal.woff2", "sha256": "ce5095dc1cb200aaa939e38067a0677018d10e9f26ec38cdcf1557ac524fc775"}
+        {
+          "path": "static/webfonts/brand/chakra-petch-latin-700-normal.woff2",
+          "sha256": "ce5095dc1cb200aaa939e38067a0677018d10e9f26ec38cdcf1557ac524fc775"
+        }
       ]
     },
     {
@@ -71,219 +231,390 @@
       "version": "5.3.0",
       "source": "https://registry.npmjs.org/@fontsource/ibm-plex-mono/-/ibm-plex-mono-5.3.0.tgz",
       "license": "OFL-1.1",
-      "licenseFiles": ["assets/third_party/ibm-plex-mono/LICENSE"],
+      "licenseFiles": [
+        "assets/third_party/ibm-plex-mono/LICENSE"
+      ],
       "artifacts": [
-        {"path": "static/webfonts/brand/ibm-plex-mono-latin-400-normal.woff2", "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"},
-        {"path": "static/webfonts/brand/ibm-plex-mono-latin-400-italic.woff2", "sha256": "0840095faae86403735a8c04014b72cb29e7923646b222b360b7e8252932e4e3"},
-        {"path": "static/webfonts/brand/ibm-plex-mono-latin-600-normal.woff2", "sha256": "0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83"}
-      ]
-    },
-    {
-      "name": "lunr",
-      "version": "2.3.9",
-      "source": "https://registry.npmjs.org/lunr/-/lunr-2.3.9.tgz",
-      "license": "MIT",
-      "licenseFiles": ["assets/third_party/lunr/LICENSE"],
-      "artifacts": [
-        {"path": "assets/js/third_party/lunr.min.js", "sha256": "0c50d9002b85780a842afffb567bb54ede402dae7c6dc5997a018614d8044fc8"}
+        {
+          "path": "static/webfonts/brand/ibm-plex-mono-latin-400-normal.woff2",
+          "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+        },
+        {
+          "path": "static/webfonts/brand/ibm-plex-mono-latin-400-italic.woff2",
+          "sha256": "0840095faae86403735a8c04014b72cb29e7923646b222b360b7e8252932e4e3"
+        },
+        {
+          "path": "static/webfonts/brand/ibm-plex-mono-latin-600-normal.woff2",
+          "sha256": "0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83"
+        }
       ]
     },
     {
       "name": "@docsearch/js",
-      "version": "3.8.2",
-      "source": "https://registry.npmjs.org/@docsearch/js/-/js-3.8.2.tgz",
+      "version": "5.2.0",
+      "source": "https://registry.npmjs.org/@docsearch/js/-/js-5.2.0.tgz",
       "license": "MIT",
-      "licenseFiles": ["assets/third_party/docsearch/LICENSE"],
+      "licenseFiles": [
+        "assets/third_party/docsearch/LICENSE"
+      ],
       "artifacts": [
-        {"path": "assets/third_party/docsearch/docsearch.js", "sha256": "ed71fadbc0429b95af9495b7122202cb9f799d1ed18a07ff0f00894b67be2870"},
-        {"path": "assets/third_party/docsearch/docsearch.css", "sha256": "98c7a047cfb0182b3dacada083966530f8928a98da4b60b325d1a8297be641fd"}
-      ]
+        {
+          "path": "assets/third_party/docsearch/docsearch.js",
+          "sha256": "08388139ef61a073b48bf9cc7e0caa80b819c4d143b8e98d8b96b14d041fb7d6"
+        }
+      ],
+      "integrity": "sha512-5gIXOpG72MIptdCL40xPRDElWKzIM/gZpCLXN115cOOCWFbUUv+AkXhPPVZv5uRuIqIXygrT2ZpUgSxsD2xifA=="
+    },
+    {
+      "name": "@docsearch/css",
+      "version": "5.2.0",
+      "source": "https://registry.npmjs.org/@docsearch/css/-/css-5.2.0.tgz",
+      "license": "MIT",
+      "licenseFiles": [
+        "assets/third_party/docsearch/LICENSE"
+      ],
+      "artifacts": [
+        {
+          "path": "assets/third_party/docsearch/docsearch.css",
+          "sha256": "52f2d69f6c027d6d2a9742b7ed60039864ad6d97530958634c64a79c974f4e3f"
+        }
+      ],
+      "integrity": "sha512-KqJjLYMniiiKgZFdK+f7LTy3ZTL5r13buvxagNjDnYVGfa0NR+bb9BnjZq3FTl3VvsmkeW3aSr9AGIZsiQXY/A=="
     },
     {
       "name": "mermaid",
-      "version": "11.14.0",
-      "source": "https://registry.npmjs.org/mermaid/-/mermaid-11.14.0.tgz",
+      "version": "12.4.0",
+      "source": "https://registry.npmjs.org/mermaid/-/mermaid-12.4.0.tgz",
       "license": "MIT",
-      "licenseFiles": ["assets/third_party/mermaid/LICENSE"],
+      "licenseFiles": [
+        "assets/third_party/mermaid/LICENSE",
+        "assets/third_party/mermaid/THIRD_PARTY_NOTICES"
+      ],
       "artifacts": [
-        {"path": "assets/third_party/mermaid/mermaid.min.js", "sha256": "217b66ef4279c33c141b4afe22effad10a91c02558dc70917be2c0981e78ed87"}
-      ]
+        {
+          "path": "assets/third_party/mermaid/mermaid.min.js",
+          "sha256": "c0891e4c0413d0710ad193b431d8cbbe9d031636e51c467d11daa4721ba22094"
+        }
+      ],
+      "integrity": "sha512-j2gvsGUFeS/53WdYLl9H5G2YtMZX9G/PlCvV3E5Pf4j5XSnK19DwazU6wki7OTcKeYKed7+qujRDLhy8NV2zBg=="
     },
     {
       "name": "katex",
-      "version": "0.16.21",
-      "source": "https://registry.npmjs.org/katex/-/katex-0.16.21.tgz",
+      "version": "0.19.1",
+      "source": "https://registry.npmjs.org/katex/-/katex-0.19.1.tgz",
       "license": "MIT",
-      "licenseFiles": ["assets/third_party/katex/LICENSE"],
+      "licenseFiles": [
+        "assets/third_party/katex/LICENSE"
+      ],
       "artifacts": [
-        {"path": "assets/third_party/katex/katex.min.js", "sha256": "863811e2baa0849c77bc92d26d44f4d0a4843c2a8ab52c462017dea57316e4d8"},
-        {"path": "assets/third_party/katex/katex.min.css", "sha256": "f787891b550d554c214aa8902f39ac46df2dbd48fdec500a2040a5dce1e8ab58"}
-      ]
-    },
-    {
-      "name": "markmap-autoloader",
-      "version": "0.18.12",
-      "source": "https://registry.npmjs.org/markmap-autoloader/-/markmap-autoloader-0.18.12.tgz",
-      "license": "MIT",
-      "licenseFiles": ["assets/third_party/markmap/LICENSE.markmap-autoloader"],
-      "artifacts": [
-        {"path": "assets/third_party/markmap/markmap-autoloader.js", "sha256": "1d30f5cf1ce30811ab3ca84c46e66e885c2945c52757cfc6efd226d108239370"}
-      ]
-    },
-    {
-      "name": "markmap-lib",
-      "version": "0.18.12",
-      "source": "https://registry.npmjs.org/markmap-lib/-/markmap-lib-0.18.12.tgz",
-      "license": "MIT",
-      "licenseFiles": ["assets/third_party/markmap/LICENSE.markmap-lib"],
-      "artifacts": [
-        {"path": "assets/third_party/markmap/markmap-lib.js", "sha256": "edfe321a3fe46e9c0f0af8370145aee180975f243f2242f0f8181ac4273e08e1"}
-      ]
-    },
-    {
-      "name": "markmap-view",
-      "version": "0.18.12",
-      "source": "https://registry.npmjs.org/markmap-view/-/markmap-view-0.18.12.tgz",
-      "license": "MIT",
-      "licenseFiles": ["assets/third_party/markmap/LICENSE.markmap-view"],
-      "artifacts": [
-        {"path": "assets/third_party/markmap/markmap-view.js", "sha256": "861eb6d20af18aaa300878d46d695722a73625c58b40f49236af027f18b74e07"}
-      ]
-    },
-    {
-      "name": "markmap-toolbar",
-      "version": "0.18.12",
-      "source": "https://registry.npmjs.org/markmap-toolbar/-/markmap-toolbar-0.18.12.tgz",
-      "license": "MIT",
-      "licenseFiles": ["assets/third_party/markmap/LICENSE.markmap-toolbar"],
-      "artifacts": [
-        {"path": "assets/third_party/markmap/markmap-toolbar.js", "sha256": "a83674f528d003ca88673cdad55a703fbbfe1782305da2bfeda1149a4ff9e16c"},
-        {"path": "assets/third_party/markmap/markmap-toolbar.css", "sha256": "a30fcf8f1d2659fc4deec0950c7d7a4c0be97975f75230eca0440ecabec931d9"}
-      ]
-    },
-    {
-      "name": "d3",
-      "version": "7.9.0",
-      "source": "https://registry.npmjs.org/d3/-/d3-7.9.0.tgz",
-      "license": "ISC",
-      "licenseFiles": ["assets/third_party/markmap/LICENSE.d3"],
-      "artifacts": [
-        {"path": "assets/third_party/markmap/d3.min.js", "sha256": "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539"}
-      ]
-    },
-    {
-      "name": "highlight.js",
-      "version": "11.11.1",
-      "source": "https://registry.npmjs.org/highlight.js/-/highlight.js-11.11.1.tgz",
-      "license": "BSD-3-Clause",
-      "licenseFiles": ["assets/third_party/markmap/LICENSE.highlightjs"],
-      "artifacts": [
-        {"path": "assets/third_party/markmap/highlightjs/highlight.min.js", "sha256": "c4a399dd6f488bc97a3546e3476747b3e714c99c57b9473154c6fb8d259b9381"}
-      ]
-    },
-    {
-      "name": "webfontloader",
-      "version": "1.6.28",
-      "source": "https://registry.npmjs.org/webfontloader/-/webfontloader-1.6.28.tgz",
-      "license": "Apache-2.0",
-      "licenseFiles": ["assets/third_party/markmap/LICENSE.webfontloader"],
-      "artifacts": [
-        {"path": "assets/third_party/markmap/webfontloader.js", "sha256": "e0ee294b5487df566aad23b603fd902535634cfa957be8e7620396515afb1047"}
-      ]
+        {
+          "path": "assets/third_party/katex/katex.min.css",
+          "sha256": "00e0b094171b07f58422075f469b4feac2b2f7bce1aeec943c08da4d697f4dcf"
+        }
+      ],
+      "integrity": "sha512-jG8uKntjSEcm2EpQOh0XturpPuuC9r3Sq5HLHdsFdWZT27E672SF19QEi+of0/YeOy15lDgRhKvr5614uRrEfA=="
     },
     {
       "name": "swagger-ui-dist",
-      "version": "5.21.0",
-      "source": "https://registry.npmjs.org/swagger-ui-dist/-/swagger-ui-dist-5.21.0.tgz",
+      "version": "5.36.0",
+      "source": "https://registry.npmjs.org/swagger-ui-dist/-/swagger-ui-dist-5.36.0.tgz",
       "license": "Apache-2.0",
-      "licenseFiles": ["assets/third_party/swagger-ui/LICENSE", "assets/third_party/swagger-ui/NOTICE"],
+      "licenseFiles": [
+        "assets/third_party/swagger-ui/LICENSE",
+        "assets/third_party/swagger-ui/NOTICE",
+        "assets/third_party/swagger-ui/LICENSE.bundle.txt",
+        "assets/third_party/swagger-ui/LICENSE.standalone-preset.txt"
+      ],
       "artifacts": [
-        {"path": "assets/third_party/swagger-ui/swagger-ui-bundle.js", "sha256": "f557db538d8969dc0f35d6b441b3c7cc0be845d9dc0fcfbf66ea67053ae8933b"},
-        {"path": "assets/third_party/swagger-ui/swagger-ui-standalone-preset.js", "sha256": "8710b6d90ece7113dd467500fa14ed33b5848b68b8695ad075f8d5c6c9af3b01"},
-        {"path": "assets/third_party/swagger-ui/swagger-ui.css", "sha256": "29e7a850fea3b1a1e641bff2ff9b3302f8c0063d435971246b592e189b808989"}
-      ]
+        {
+          "path": "assets/third_party/swagger-ui/swagger-ui-bundle.js",
+          "sha256": "b164c5a22535e40dae08c00271674a67e437ec195098c55fcedf8ffac7ac3c88"
+        },
+        {
+          "path": "assets/third_party/swagger-ui/swagger-ui-standalone-preset.js",
+          "sha256": "5243d492e14505e0cab87ac8b0195d0e615943e651743b2b698450a46eb470be"
+        },
+        {
+          "path": "assets/third_party/swagger-ui/swagger-ui.css",
+          "sha256": "7eb9f5a125e4bc9b3f0b71869b66d1a3d7c501f972f53d44ef91c2ae6c5bda5e"
+        }
+      ],
+      "integrity": "sha512-Lt6/Kb0gXmLdiabLhvso4VdJP9V7qJWB0zh0gzeXUV3+CMOTzMmvpJRSXN7EAjfwixwmoi9ezDbLHiexC7lA9A=="
     },
     {
       "name": "redoc",
-      "version": "2.5.3",
-      "source": "https://registry.npmjs.org/redoc/-/redoc-2.5.3.tgz",
+      "version": "3.2.0",
+      "source": "https://registry.npmjs.org/redoc/-/redoc-3.2.0.tgz",
       "license": "MIT",
-      "licenseFiles": ["assets/third_party/redoc/LICENSE", "assets/third_party/redoc/redoc.standalone.js.LICENSE.txt"],
+      "licenseFiles": [
+        "assets/third_party/redoc/LICENSE",
+        "assets/third_party/redoc/redoc.standalone.js"
+      ],
       "artifacts": [
-        {"path": "assets/third_party/redoc/redoc.standalone.js", "sha256": "0dcd970abc8cce6097eb87d044ca0c36a4ad4c8eb3d05d977fc24c32237144c0"}
+        {
+          "path": "assets/third_party/redoc/redoc.standalone.js",
+          "sha256": "aaddd04f476ff5042a4f0bfbc1d2d52fd942383c96ca51315db8b4c94e27d7f2"
+        }
+      ],
+      "integrity": "sha512-RWN9p/BdulGe+Khbo4HrfOC7cZWtLjwBCgeO0O2TNeN7/NljlQ/mPfc0mbANLybHELR8yL9FVlUCbBOs+0CJQg==",
+      "build": "bin/vendor/import-redoc.py",
+      "notes": "The two upstream CDN brand images are inlined from bin/vendor/redoc-logos; all other bundle bytes are unchanged.",
+      "imageSources": [
+        "https://cdn.redoc.ly/redoc/logo-mini.svg",
+        "https://cdn.redoc.ly/redoc/logo-mini-full.svg"
       ]
     },
     {
       "name": "asciinema-player",
-      "version": "3.13.5",
-      "source": "https://registry.npmjs.org/asciinema-player/-/asciinema-player-3.13.5.tgz",
+      "version": "3.19.0",
+      "source": "https://registry.npmjs.org/asciinema-player/-/asciinema-player-3.19.0.tgz",
       "license": "Apache-2.0",
-      "licenseFiles": ["assets/third_party/asciinema/LICENSE"],
+      "licenseFiles": [
+        "assets/third_party/asciinema/LICENSE"
+      ],
       "artifacts": [
-        {"path": "assets/third_party/asciinema/asciinema-player.min.js", "sha256": "d420c6099cb59d17057f2ef338d9ef93947dff3e2172074dd1c10f36ce487860"},
-        {"path": "assets/third_party/asciinema/asciinema-player.css", "sha256": "1cf72b3e854f91ad64ff9ea7cfb5041ba87381c578b3681be174a5f04bab1d08"}
-      ]
+        {
+          "path": "assets/third_party/asciinema/asciinema-player.min.js",
+          "sha256": "808731d0463da04f6426972a5f929f1030988e0a003444a83741d64a17a7f128"
+        },
+        {
+          "path": "assets/third_party/asciinema/asciinema-player.css",
+          "sha256": "356c78feca80075c9f976a9cc078acd0b9ed02b4dba97718cc97d435f5d906e0"
+        }
+      ],
+      "integrity": "sha512-iS+5f8PPlCOPiMcoXBGXep0wwTc0xfjx0kL8xvgTRjev4oomfMR4tOXL44mB0PdVZbN5mTDOjY7wEvjX5P0rUg=="
     },
     {
       "name": "echarts",
-      "version": "6.0.0",
-      "source": "https://registry.npmjs.org/echarts/-/echarts-6.0.0.tgz",
+      "version": "6.1.0",
+      "source": "https://registry.npmjs.org/echarts/-/echarts-6.1.0.tgz",
       "license": "Apache-2.0",
-      "licenseFiles": ["assets/third_party/echarts/LICENSE"],
+      "licenseFiles": [
+        "assets/third_party/echarts/LICENSE",
+        "assets/third_party/echarts/NOTICE",
+        "assets/third_party/echarts/LICENSE.d3"
+      ],
       "artifacts": [
-        {"path": "assets/third_party/echarts/echarts.min.js", "sha256": "baa8dfe7e1d9336b98e8986ba7e20ea15e7cdbea1ef42a59d59478632fa45a1d"}
+        {
+          "path": "assets/third_party/echarts/echarts.min.js",
+          "sha256": "b66b25aeb4df84e33199dc21694014d336d222cbd9deb0e5a7c14bd6aa0d0fd0"
+        }
       ]
     },
     {
       "name": "@antv/infographic",
-      "version": "0.2.7",
-      "source": "https://registry.npmjs.org/@antv/infographic/-/infographic-0.2.7.tgz",
+      "version": "0.2.20",
+      "source": "https://registry.npmjs.org/@antv/infographic/-/infographic-0.2.20.tgz",
       "license": "MIT",
-      "licenseFiles": ["assets/third_party/infographic/LICENSE"],
+      "licenseFiles": [
+        "assets/third_party/infographic/LICENSE"
+      ],
       "artifacts": [
-        {"path": "assets/third_party/infographic/infographic.min.js", "sha256": "a57e22512fdfb116b781341dbc1c6460211dafe8b9be542594813d90a140de9f"}
-      ]
+        {
+          "path": "assets/third_party/infographic/infographic.min.js",
+          "sha256": "2890e658d6018b9ab385b4da9775b917a99e113ea333c59f03e538290e302b13"
+        }
+      ],
+      "integrity": "sha512-XC1YXpQu6lJ3ZODUS7qBtai5cA8rUrzpegiOHjeCLElzJ6fki+N3yeosIKoYCUNcRCCUovgeSyMMIzzf2ndN2w=="
     },
     {
       "name": "pako",
-      "version": "2.1.0",
-      "source": "https://registry.npmjs.org/pako/-/pako-2.1.0.tgz",
+      "version": "3.0.3",
+      "source": "https://registry.npmjs.org/pako/-/pako-3.0.3.tgz",
       "license": "MIT AND Zlib",
-      "licenseFiles": ["assets/third_party/pako/LICENSE"],
+      "licenseFiles": [
+        "assets/third_party/pako/LICENSES.txt"
+      ],
       "artifacts": [
-        {"path": "assets/third_party/pako/pako_deflate.min.js", "sha256": "9429785d1e7f805d46640c4155957fd0f286144dec05cea09f6f2eaa646adb21"}
-      ]
+        {
+          "path": "assets/third_party/pako/pako_deflate.min.js",
+          "sha256": "9fc71516f26b1f35ea7b300df3cba2b1aa6302d7398949b9a43d7eac7db6cccb"
+        }
+      ],
+      "integrity": "sha512-tmrebBBYI5FOw8QICGwJNqE8fotC8R+gwcxOvoFNv+GKehOI6Lc6YBolNcQNnC4v96l1wt7rh102ifD4kVeZAQ==",
+      "build": "bin/vendor/build.mjs",
+      "lockfile": "bin/vendor/package-lock.json"
     },
     {
       "name": "external-svg-loader",
-      "version": "1.3.4",
-      "source": "https://registry.npmjs.org/external-svg-loader/-/external-svg-loader-1.3.4.tgz",
+      "version": "1.7.1",
+      "source": "https://registry.npmjs.org/external-svg-loader/-/external-svg-loader-1.7.1.tgz",
       "license": "MIT",
-      "licenseFiles": ["assets/third_party/external-svg-loader/LICENSE"],
+      "licenseFiles": [
+        "assets/third_party/external-svg-loader/LICENSES.txt"
+      ],
       "artifacts": [
-        {"path": "assets/third_party/external-svg-loader/svg-loader.min.js", "sha256": "a4e778a36e725d5549bf31467bb80d7cf5ff13db213629211c3bbd2327f31ed5"}
-      ]
+        {
+          "path": "assets/third_party/external-svg-loader/svg-loader.min.js",
+          "sha256": "76621147917132b311eda8e83ed5a49ad97430128db3b92cde36ec398fd875fd"
+        }
+      ],
+      "integrity": "sha512-aoar7PRXhy+hNgp49Xh2rsI+9CS65IqlLc9z2CmRM5eTQdA3H/S4QkIYVT5dH5Nf0r81d/424rHYEyC3qjPvHw==",
+      "build": "bin/vendor/build.mjs",
+      "lockfile": "bin/vendor/package-lock.json"
     },
     {
       "name": "idb-keyval",
-      "version": "3.2.0",
-      "source": "https://registry.npmjs.org/idb-keyval/-/idb-keyval-3.2.0.tgz",
+      "version": "6.3.0",
+      "source": "https://registry.npmjs.org/idb-keyval/-/idb-keyval-6.3.0.tgz",
       "license": "Apache-2.0",
-      "licenseFiles": ["assets/third_party/external-svg-loader/LICENSE.idb-keyval"],
+      "licenseFiles": [
+        "assets/third_party/external-svg-loader/LICENSES.txt"
+      ],
       "artifacts": [
-        {"path": "assets/third_party/external-svg-loader/svg-loader.min.js", "sha256": "a4e778a36e725d5549bf31467bb80d7cf5ff13db213629211c3bbd2327f31ed5"}
+        {
+          "path": "assets/third_party/external-svg-loader/svg-loader.min.js",
+          "sha256": "76621147917132b311eda8e83ed5a49ad97430128db3b92cde36ec398fd875fd"
+        }
+      ],
+      "integrity": "sha512-um+2dgAWmYsu615EXpWVwSmapJhON0G43t3Ka/EVaohzPQXSMqKEqeDK/oIW3Ow+BXaF2PvSc+oBTFp793A5Ow==",
+      "build": "bin/vendor/build.mjs",
+      "lockfile": "bin/vendor/package-lock.json"
+    },
+    {
+      "name": "@plantuml/core",
+      "version": "1.2026.10",
+      "source": "https://registry.npmjs.org/@plantuml/core/-/core-1.2026.10.tgz",
+      "license": "MIT",
+      "licenseFiles": [
+        "assets/third_party/plantuml/LICENSE"
+      ],
+      "artifacts": [
+        {
+          "path": "assets/third_party/plantuml/plantuml.js",
+          "sha256": "c6664799aaa464319b5e1070a69850b93a7ea23ee41a23e920a8f2086e7da21c"
+        }
+      ],
+      "integrity": "sha512-m67zsiUiJGAUfrk7xM2i3b9Y8HPefXder+v7STblGZgW96GUOnJTCBfJAX1d9ElDzV9d7zrEJO9S7/FHfkaGMg=="
+    },
+    {
+      "name": "@viz-js/viz",
+      "version": "3.31.0",
+      "source": "https://registry.npmjs.org/@viz-js/viz/-/viz-3.31.0.tgz",
+      "license": "MIT AND EPL-2.0",
+      "licenseFiles": [
+        "assets/third_party/plantuml/LICENSE.viz",
+        "assets/third_party/plantuml/LICENSE.graphviz",
+        "assets/third_party/plantuml/LICENSE.expat",
+        "assets/third_party/plantuml/NOTICE"
+      ],
+      "artifacts": [
+        {
+          "path": "assets/third_party/plantuml/viz-global.js",
+          "sha256": "c9e0b310f9883910e01c66054b48b7ff4be3d8695141116635e72b0af152692e"
+        }
+      ],
+      "integrity": "sha512-r7zlQdRvcwvIpjHGgs+KNWHeE/P5/Dq7k8ZAKaMCbZqomxCBJV78gVuQYaHzFVca+kB0mX0fMW9UFevCOBG50A=="
+    },
+    {
+      "name": "@markmap/core",
+      "version": "1.1.1",
+      "source": "https://registry.npmjs.org/@markmap/core/-/core-1.1.1.tgz",
+      "integrity": "sha512-413Cg3My6YnHf55AnnwGpJ4SR2JxYU3VrbPbhAI20IxITRFszoFwpSYXZ7Jy3w2K05ZAoOTEjJXibkG32aUs6g==",
+      "license": "MIT",
+      "licenseFiles": [
+        "assets/third_party/markmap/LICENSES.txt"
+      ],
+      "build": "bin/vendor/build.mjs",
+      "lockfile": "bin/vendor/package-lock.json",
+      "artifacts": [
+        {
+          "path": "assets/third_party/markmap/markmap.js",
+          "sha256": "076e29305efee7848ae37bb3f294ef051593b9ef468403b3a07e0ec74e83ff1f"
+        }
       ]
     },
     {
-      "name": "prismjs",
-      "version": "1.28.0",
-      "source": "https://registry.npmjs.org/prismjs/-/prismjs-1.28.0.tgz",
+      "name": "@markmap/parse",
+      "version": "1.1.1",
+      "source": "https://registry.npmjs.org/@markmap/parse/-/parse-1.1.1.tgz",
+      "integrity": "sha512-hRbBYtD6WToXKwoB68HsDq3nlwRX6obW8aA6soAr1WqMoGkZhuZb1+//838MTZPI+wD+6+Fn6jgt64WaGmKrlA==",
       "license": "MIT",
-      "licenseFiles": ["assets/third_party/prism/LICENSE"],
+      "licenseFiles": [
+        "assets/third_party/markmap/LICENSES.txt"
+      ],
+      "build": "bin/vendor/build.mjs",
+      "lockfile": "bin/vendor/package-lock.json",
       "artifacts": [
-        {"path": "static/js/prism.js", "sha256": "1a3d9aa675c7fa71d43340f94c445d0f602c15b1af23c2b1709bb9e686bb4578"},
-        {"path": "static/css/prism.css", "sha256": "2614cb234c8d8f03c4bd863f78314ffb7a8e535efaa166a240a08b88d0a7109f"}
+        {
+          "path": "assets/third_party/markmap/markmap.js",
+          "sha256": "076e29305efee7848ae37bb3f294ef051593b9ef468403b3a07e0ec74e83ff1f"
+        }
       ]
+    },
+    {
+      "name": "@markmap/render",
+      "version": "1.1.1",
+      "source": "https://registry.npmjs.org/@markmap/render/-/render-1.1.1.tgz",
+      "integrity": "sha512-nzSKwAdeuPPB2J0QOSi4dPyyNpiz9LocaCZRviayKDtpjgsMrFSgWm8mBOHKcCfDGYzTHWEtB1TnF0F+AVVcKg==",
+      "license": "MIT",
+      "licenseFiles": [
+        "assets/third_party/markmap/LICENSES.txt"
+      ],
+      "build": "bin/vendor/build.mjs",
+      "lockfile": "bin/vendor/package-lock.json",
+      "artifacts": [
+        {
+          "path": "assets/third_party/markmap/markmap.js",
+          "sha256": "076e29305efee7848ae37bb3f294ef051593b9ef468403b3a07e0ec74e83ff1f"
+        }
+      ]
+    },
+    {
+      "name": "@markmap/view",
+      "version": "1.1.1",
+      "source": "https://registry.npmjs.org/@markmap/view/-/view-1.1.1.tgz",
+      "integrity": "sha512-094ev5E/NsVx+5jjTQ7pEuvK9stilpyeDTHsXXTWCj3ffK1NC/aD3Se2pPevMvnTmnSB66LXRgXDPFGxRauqtw==",
+      "license": "MIT",
+      "licenseFiles": [
+        "assets/third_party/markmap/LICENSES.txt"
+      ],
+      "build": "bin/vendor/build.mjs",
+      "lockfile": "bin/vendor/package-lock.json",
+      "artifacts": [
+        {
+          "path": "assets/third_party/markmap/markmap.js",
+          "sha256": "076e29305efee7848ae37bb3f294ef051593b9ef468403b3a07e0ec74e83ff1f"
+        }
+      ]
+    },
+    {
+      "name": "@markmap/plugin-math",
+      "version": "1.1.1",
+      "source": "https://registry.npmjs.org/@markmap/plugin-math/-/plugin-math-1.1.1.tgz",
+      "integrity": "sha512-6jIM51am5RjPQ2GGCIJ/Qma4pcX7ArCH9dFasGZmvf2enGV4WzrZTHGTL0S7do6b3A6y/3idV69KdixV2Cr4+g==",
+      "license": "MIT",
+      "licenseFiles": [
+        "assets/third_party/markmap/LICENSES.txt"
+      ],
+      "build": "bin/vendor/build.mjs",
+      "lockfile": "bin/vendor/package-lock.json",
+      "artifacts": [
+        {
+          "path": "assets/third_party/markmap/markmap.js",
+          "sha256": "076e29305efee7848ae37bb3f294ef051593b9ef468403b3a07e0ec74e83ff1f"
+        }
+      ]
+    },
+    {
+      "name": "leaflet",
+      "version": "1.9.4",
+      "source": "https://registry.npmjs.org/leaflet/-/leaflet-1.9.4.tgz",
+      "license": "BSD-2-Clause",
+      "licenseFiles": [
+        "assets/third_party/leaflet/LICENSE"
+      ],
+      "artifacts": [
+        {
+          "path": "assets/third_party/leaflet/leaflet.js",
+          "sha256": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a"
+        },
+        {
+          "path": "assets/third_party/leaflet/leaflet.css",
+          "sha256": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6"
+        }
+      ],
+      "integrity": "sha512-nxS1ynzJOmOlHp+iL3FyWqK89GtNL8U8rvlMOsQdTTssxZwCXh8N2NB3GDQOL+YR3XnWyZAxwQixURb+FA74PA=="
     }
   ]
 }

@@ -9,3 +9,6 @@ resources/
 .cursor/
 .claude/
 tmp/
+plan/
+bin/vendor/node_modules/
+bin/vendor/out/

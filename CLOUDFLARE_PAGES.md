@@ -10,7 +10,7 @@
 - Framework preset：`Hugo`
 - Build command：`hugo --gc --minify`
 - Build output directory：`public`
-- 环境变量：`HUGO_VERSION=0.164.0`
+- 环境变量：`HUGO_VERSION=0.170.1`
 
 首次连接 GitHub 仓库后，每次向 `main` 分支推送提交，Cloudflare Pages 都会自动构建并发布到：
 
@@ -41,7 +41,7 @@ git push origin main
 
 ## 本地预览
 
-需要 Hugo Extended 0.160.1 或更高版本：
+本地预览与发布均使用 Hugo 0.170.1。
 
 ```bash
 cd yoabocc

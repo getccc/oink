@@ -1,9 +1,19 @@
-{{- if partial "shell/chrome-enabled.html" . -}}
+{{- $shell := partial "shell/chrome-enabled.html" . -}}
+{{- $keyboardNav := ne (partial "ui-param.html" (dict "page" . "key" "keyboard_nav")) false -}}
+{{- $compareEnabled := partialCached "compare/enabled.html" . .Site.Language.Lang .Site.BaseURL -}}
+{{- $readingSurface := or $shell (and .IsHome $keyboardNav) -}}
+{{- if $readingSurface -}}
 <script>
   (function () {
+    {{- if $compareEnabled }}
+    if (window.OinkComparePane) return;
+    {{- end }}
     var html = document.documentElement;
+    {{ if $shell -}}
     html.setAttribute('data-td-shell-no-anim', '');
+    {{- end }}
     try {
+      {{ if $shell -}}
       if (localStorage.getItem('td-shell-sidebar-collapsed') === '1'
           && window.matchMedia('(min-width: 768px)').matches) {
         html.setAttribute('data-td-shell-sidebar', 'collapsed');
@@ -14,6 +24,24 @@
           && window.matchMedia('(min-width: 1200px)').matches) {
         html.setAttribute('data-td-shell-toc', 'collapsed');
       }
+      var blogIndex = localStorage.getItem('td-blog-index');
+      if (blogIndex === 'cards' || blogIndex === 'list' || blogIndex === 'table' || blogIndex === 'gallery') {
+        html.setAttribute('data-td-blog-index', blogIndex);
+      }
+      {{- end }}
+      {{ if $keyboardNav -}}
+      if (sessionStorage.getItem('td-kbd-zen') === '1') {
+        html.setAttribute('data-td-kbd-zen', '');
+      }
+      {{- if $shell }}
+      var articleWidth = localStorage.getItem('td-shell-article-w');
+      var articlePixels = /^\d+$/.test(articleWidth || '') ? parseInt(articleWidth, 10) : 0;
+      if (articleWidth === 'none' || articlePixels >= 600) {
+        html.setAttribute('data-td-shell-article-w', '');
+        html.style.setProperty('--td-shell-article-w', articleWidth === 'none' ? 'none' : articlePixels + 'px');
+      }
+      {{- end }}
+      {{- end }}
     } catch (_) {}
   })();
 </script>

@@ -1,26 +1,7 @@
 {{ define "main" -}}
-{{- $home := partial "home-data.html" . -}}
-{{- $sections := slice -}}
-
-{{- if isset $home "sections" -}}
-  {{- $sections = $home.sections -}}
-{{- else -}}
-  {{- /* Preserve the pre-sections landing page for existing sites. */ -}}
-  {{- range slice "hero" "metrics" "capabilities" "principles" "cta" -}}
-    {{- if isset $home . -}}
-      {{- $sections = $sections | append . -}}
-    {{- end -}}
-  {{- end -}}
+{{- $home := partial "landing/home-data.html" . -}}
+{{- if and $home (not (isset $home "sections")) -}}
+  {{- warnf "data/home: sections is required; list the section keys in render order; rendering no sections" -}}
 {{- end -}}
-
-<div class="oink-landing">
-  {{- range $index, $section := $sections -}}
-    {{- partial "home/section.html" (dict
-      "page" $
-      "home" $home
-      "entry" $section
-      "index" $index
-    ) -}}
-  {{- end -}}
-</div>
+{{- partial "landing/render.html" (dict "page" . "data" $home) -}}
 {{- end }}

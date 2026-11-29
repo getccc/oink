@@ -1,118 +1,82 @@
-{{- /* Right rail: fixed controls, TOC, page metadata links, and taxonomy terms.
-       The layout column reserves its width; the fixed panel does not move with
-       the article. html[data-td-shell-toc=collapsed] hides the whole rail and a
-       floating action restores it. Input: dict "page" . "hasToc" bool. */ -}}
+{{- /* Right rail for the TOC, the backlinks group, and root-scoped taxonomy
+       clouds. Input: dict "page" . "hasToc" bool. */ -}}
 {{- $p := .page -}}
-{{- $hasToc := .hasToc -}}
-{{- $rssURL := .rssURL | default "" -}}
-{{- $config := partialCached "shell/config.html" $p $p.Site.Language.Lang -}}
-{{- $baseURL := urls.Parse $p.Site.BaseURL -}}
-<aside class="td-shell-toc d-print-none" aria-label="{{ T "toc_on_this_page" }}">
+{{- $hasToc := not (not .hasToc) -}}
+{{- $clouds := partial "validate.html" (dict
+    "value" (partial "ui-param.html" (dict "page" $p "key" "toc_taxonomies")) "kind" "bool"
+    "fallback" true
+    "key" "params.ui.toc_taxonomies" "where" (cond (isset $p.Params "toc_taxonomies") $p.Path "")) -}}
+{{- $backlinkSources := partial "backlinks-sources.html" $p -}}
+{{- $taxonomyHTML := "" -}}
+{{- if $clouds -}}
+  {{- /* Enabling clouds does not guarantee there are terms in this root. */ -}}
+  {{- $switcher := "" -}}
+  {{- if in (slice "taxonomy" "term") $p.Kind }}{{ $switcher = partial "shell/taxonomy-switcher.html" $p }}{{ end -}}
+  {{- $root := partial "shell/taxonomy-root.html" $p -}}
+  {{- $rootKey := "all" -}}
+  {{- with $root }}{{ $rootKey = .RelPermalink | default "all" }}{{ end -}}
+  {{- $exclude := "" -}}
+  {{- if eq $p.Kind "taxonomy" }}{{ $exclude = $p.Data.Plural }}{{ end -}}
+  {{- $terms := partialCached "shell/taxonomy-terms-clouds.html"
+        (dict "site" $p.Site "root" $root "exclude" $exclude)
+        $p.Site.Language.Lang $rootKey $exclude -}}
+  {{- $taxonomyHTML = printf "%s%s" $switcher $terms | strings.TrimSpace | safeHTML -}}
+{{- end -}}
+{{- if or $hasToc $taxonomyHTML $backlinkSources -}}
+<aside class="td-shell-toc d-print-none" aria-label="{{ T (cond $hasToc "toc_on_this_page" "ui_page_annotation") }}">
   <div class="td-shell-toc__panel">
+    {{- if not $hasToc }}
+    {{/* Taxonomy/backlink-only rails still need a way to collapse the rail.
+          The control is intentionally retained for this non-TOC case. */}}
     <div class="td-shell-toc__actions">
       <button type="button" class="td-shell-toc__title-btn" data-td-shell-right-toggle
-        title="{{ T "ui_toc_hide" }}" aria-label="{{ T "ui_toc_hide" }}">
-        {{- partialCached "shell/icon.html" "panel-right" "panel-right" -}}
+        title="{{ T "ui_sidebar_collapse" }}" aria-label="{{ T "ui_sidebar_collapse" }}">
+        {{- partialCached "shell/icon.html" "menu" "menu" -}}
       </button>
-      {{- range $p.Site.Menus.main -}}
-        {{- $key := .Identifier -}}
-        {{- with .Page }}{{ if not $key }}{{ $key = .Section }}{{ end }}{{ end -}}
-        {{- if in $config.quickLinks $key -}}
-          {{- $href := .URL | relLangURL -}}
-          {{- $description := "" -}}
-          {{- $icon := partial "menu-icon.html" . -}}
-          {{- with .Page -}}
-            {{- $href = .RelPermalink -}}
-            {{- $description = .Description | default .Title | plainify -}}
-          {{- end -}}
-          {{- $target := urls.Parse .URL -}}
-          {{- $external := and $target.Host (ne $baseURL.Host $target.Host) -}}
-          {{- $label := .Name -}}
-          {{- with $description }}{{ $label = printf "%s: %s" $label . }}{{ end -}}
-      <a class="td-shell-iconbtn td-shell-iconbtn--sm" href="{{ $href }}"
-        title="{{ $label }}" aria-label="{{ $label }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>
-        <i class="{{ $icon }}" aria-hidden="true"></i>
-      </a>
-        {{- end -}}
-      {{- end -}}
-      <span class="td-shell-toc__actions-spacer"></span>
-      {{ partial "language-selector.html" (dict "page" $p "class" "td-shell-language-selector" "icon" "shell") }}
-      {{- $darkMode := partialCached "dark-mode-config.html" "dark-mode-global" -}}
-      {{- if $darkMode.enable }}
-      <button type="button" class="td-shell-iconbtn td-shell-iconbtn--sm td-shell-quick-theme" data-td-theme-toggle
-        title="{{ T "ui_theme_toggle" }}" aria-label="{{ T "ui_theme_toggle" }}">
-        {{- partialCached "shell/icon.html" "moon" "moon" -}}
-        {{- partialCached "shell/icon.html" "sun" "sun" -}}
-      </button>
-      {{- end }}
-      {{- with $config.projectRepo }}
-      <a class="td-shell-iconbtn td-shell-iconbtn--sm" href="{{ . }}"
-        target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
-        {{- partialCached "shell/icon.html" "github" "github" -}}
-      </a>
-      {{- end }}
     </div>
-    {{/* Everything below the controls row is relocatable: below xl this rail is
-         hidden, and docs-shell.js moves this block into the sidebar drawer so
-         the contents-plus-actions stay reachable. Keep it one element. */ -}}
+    {{- end }}
+    {{/* docs-shell.js moves this block into the sidebar drawer below xl. */}}
     <div class="td-shell-aside" data-td-shell-aside>
       {{ if $hasToc -}}
-      {{/* Collapsible like the groups below it, but open by default and left
-           open when the block moves into the drawer — it is the reason the
-           block exists. */ -}}
       <div class="td-shell-aside-group td-shell-aside-group--toc">
-        <button type="button" class="td-shell-tree__row td-shell-aside-group__head"
-          data-td-shell-tree-toggle data-td-shell-aside-keep-open
-          aria-expanded="true" aria-controls="td-shell-aside-toc"
-          aria-label="{{ T "ui_sidebar_collapse_section" }}: {{ T "toc_on_this_page" }}"
-          data-label-expand="{{ T "ui_sidebar_expand_section" }}: {{ T "toc_on_this_page" }}"
-          data-label-collapse="{{ T "ui_sidebar_collapse_section" }}: {{ T "toc_on_this_page" }}">
-          <span class="td-shell-aside-group__title">{{ T "toc_on_this_page" }}</span>
-          <span class="td-shell-tree__chevron" aria-hidden="true">
-            {{- partialCached "shell/icon.html" "chevron-down" "chevron-down" -}}
-          </span>
-        </button>
-        <div id="td-shell-aside-toc" class="td-shell-tree__children is-open">
+        <div class="td-shell-aside-group__row"><button type="button" class="td-shell-aside-group__rail-toggle" data-td-shell-right-toggle
+            title="{{ T "ui_toc_hide" }}" aria-label="{{ T "ui_toc_hide" }}">
+            {{- partialCached "shell/icon.html" "menu" "menu" -}}
+          </button>
+          <button type="button" class="td-shell-tree__row td-shell-aside-group__head"
+            data-td-shell-tree-toggle data-td-shell-aside-keep-open
+            aria-expanded="true" aria-controls="td-shell-aside-toc"
+            aria-label="{{ T "ui_sidebar_collapse_section" }}: {{ T "toc_on_this_page" }}"
+            data-td-label-expand="{{ T "ui_sidebar_expand_section" }}: {{ T "toc_on_this_page" }}"
+            data-td-label-collapse="{{ T "ui_sidebar_collapse_section" }}: {{ T "toc_on_this_page" }}">
+            {{- /* Static drawer icon; hidden while the block is in the rail. */ -}}
+            <span class="td-shell-aside-group__icon td-shell-aside-group__icon--toc" aria-hidden="true">
+              {{- partialCached "shell/icon.html" "menu" "menu" -}}
+            </span>
+            <span class="td-shell-aside-group__title">{{ T "toc_on_this_page" }}</span>
+            <span class="td-shell-tree__chevron" aria-hidden="true">
+              {{- partialCached "shell/icon.html" "chevron-down" "chevron-down" -}}
+            </span>
+          </button>
+        </div>
+        <div id="td-shell-aside-toc" class="td-shell-tree__children td-is-open">
           <div class="td-shell-tree__children-inner">
             {{ partial "shell/toc.html" $p }}
           </div>
         </div>
       </div>
       {{- end }}
-      {{/* Taxonomy pages have no single source file or meaningful page actions. */}}
-      {{ if not (in (slice "term" "taxonomy") $p.Kind) -}}
-      <div class="td-shell-aside-group">
-        <button type="button" class="td-shell-tree__row td-shell-aside-group__head" data-td-shell-tree-toggle data-td-shell-aside-default-collapsed
-          aria-expanded="false" aria-controls="td-shell-aside-actions"
-          aria-label="{{ T "ui_sidebar_expand_section" }}: {{ T "ui_page_actions" }}"
-          data-label-expand="{{ T "ui_sidebar_expand_section" }}: {{ T "ui_page_actions" }}"
-          data-label-collapse="{{ T "ui_sidebar_collapse_section" }}: {{ T "ui_page_actions" }}">
-          <span class="td-shell-aside-group__title">{{ T "ui_page_actions" }}</span>
-          <span class="td-shell-tree__chevron" aria-hidden="true">
-            {{- partialCached "shell/icon.html" "chevron-down" "chevron-down" -}}
-          </span>
-        </button>
-        <div id="td-shell-aside-actions" class="td-shell-tree__children">
-          <div class="td-shell-tree__children-inner">
-            {{ partial "page-meta-links.html" $p }}
-          </div>
-        </div>
-      </div>
+      {{ with $backlinkSources -}}
+      {{ partial "backlinks.html" (dict "page" $p "sources" .) }}
       {{- end }}
-      {{ partial "shell/taxonomy-terms-clouds.html" $p }}
+      {{ $taxonomyHTML }}
     </div>
   </div>
 </aside>
-{{/* Fixed restore action shown only when the rail is collapsed at xl+. */}}
 <div class="td-shell-toc-float d-print-none">
-  {{- with $rssURL }}
-  <a class="td-shell-iconbtn td-shell-toc-float__rss" title="RSS" aria-label="RSS"
-    href="{{ . | safeURL }}" target="_blank" rel="noopener">
-    <i class="fa-solid fa-rss" aria-hidden="true"></i>
-  </a>
-  {{- end }}
   <button type="button" class="td-shell-iconbtn" data-td-shell-right-toggle
-    title="{{ T "ui_toc_show" }}" aria-label="{{ T "ui_toc_show" }}">
-    {{- partialCached "shell/icon.html" "panel-right" "panel-right" -}}
+    title="{{ T (cond $hasToc "ui_toc_show" "ui_sidebar_expand") }}" aria-label="{{ T (cond $hasToc "ui_toc_show" "ui_sidebar_expand") }}">
+    {{- partialCached "shell/icon.html" "menu" "menu" -}}
   </button>
 </div>
+{{- end -}}

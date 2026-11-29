@@ -1,29 +1,43 @@
 {{- $config := partialCached "shell/config.html" . .Site.Language.Lang -}}
-{{- $hasAlgolia := and .Site.Params.search (isset .Site.Params.search "algolia") -}}
+{{- $hasAlgolia := partialCached "search/algolia-enabled.html" . .Site.Language.Lang .Site.BaseURL -}}
 {{- $hasOnlineSearch := or .Site.Params.gcs_engine_id $hasAlgolia -}}
+{{- $localSearch := partial "shell/search-enabled.html" . -}}
+{{- /* The sidebar owns its identity row even when the global navbar exists:
+       content hierarchy has visual priority over site-wide navigation. */ -}}
 <div class="td-shell-sidebar__panel">
   <div class="td-shell-sidebar__header">
     <div class="td-shell-sidebar__brand-row">
-      <a class="td-shell-sidebar__brand" href="{{ .Site.Home.RelPermalink }}" aria-label="{{ $config.brandName }} home">
+      <a class="td-shell-sidebar__brand" href="{{ .Site.Home.RelPermalink }}" aria-label="{{ $config.brandName }} — {{ T "ui_home" }}">
+        <img src="{{ $config.logoURL }}" alt="" width="20" height="20">
         {{- if $config.wordmarkURL }}
         <img class="td-shell-brand-logo--wordmark" src="{{ $config.wordmarkURL }}" alt="" width="100" height="40">
         {{- else }}
-        <img src="{{ $config.logoURL }}" alt="" width="20" height="20">
         <span class="td-shell-wordmark">{{ $config.brandName }}</span>
         {{- end }}
       </a>
+      {{- if $localSearch }}
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
+        title="{{ T "ui_search" }}" aria-label="{{ T "ui_search" }}"
+        aria-controls="td-shell-search" aria-expanded="false">
+        {{- partialCached "shell/icon.html" "search" "sidebar-search" -}}
+      </button>
+      {{- end }}
       <button type="button" class="td-shell-iconbtn td-shell-sidebar__collapse" data-td-shell-sidebar-toggle
         title="{{ T "ui_sidebar_collapse" }}" aria-label="{{ T "ui_sidebar_collapse" }}">
         {{- partialCached "shell/icon.html" "panel-left" "panel-left" -}}
       </button>
     </div>
-    <div class="td-shell-sidebar__header-row">
-      {{- if partial "shell/search-enabled.html" . }}
-      <button type="button" class="td-shell-search-btn" data-td-shell-search-open
+    {{- /* The local palette has a compact desktop opener above, so its full
+           field belongs to the drawer at every navbar setting. Online search
+           has no equivalent icon contract and may keep this row on desktop. */ -}}
+    {{- $drawerOnly := or $localSearch (not $hasOnlineSearch) }}
+    <div class="td-shell-sidebar__header-row{{ if $drawerOnly }} td-shell-sidebar__header-row--drawer-only{{ end }}">
+      {{- if $localSearch }}
+      <button type="button" class="td-shell-search-btn td-shell-search-btn--drawer" data-td-shell-search-open
         aria-controls="td-shell-search" aria-expanded="false">
         {{ partialCached "shell/icon.html" "search" "search" }}
         <span class="td-shell-search-btn__label">{{ T "ui_search" }}</span>
-        <span class="td-shell-search-btn__keys" aria-hidden="true"><kbd data-td-shell-meta-key>⌘</kbd><kbd>K</kbd></span>
+        <span class="td-shell-search-btn__keys" aria-hidden="true"><kbd>/</kbd></span>
       </button>
       {{- else if $hasOnlineSearch }}
         {{ partial "search-input.html" . }}
@@ -38,35 +52,8 @@
   <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
     {{ partial "shell/sidebar.html" . }}
     {{/* Below xl the TOC rail is hidden; docs-shell.js parks its contents here
-         so the table of contents, the page actions and the taxonomies stay
-         reachable from the drawer. Empty until then. */ -}}
+         so the table of contents and the taxonomies stay reachable from the drawer. Empty until then. */ -}}
     <div class="td-shell-sidebar__aside" data-td-shell-aside-slot hidden></div>
-  </div>
-  {{/* Footer row: the version selector, then the global utilities. They live
-       here rather than under the brand so they stay in the same place whether
-       the sidebar is a column or a drawer, and so they are still reachable
-       once the TOC rail (their other home) drops out below xl. */ -}}
-  {{- $darkMode := partialCached "dark-mode-config.html" "dark-mode-global" -}}
-  <div class="td-shell-sidebar__footer">
-    {{ if .Site.Params.versions -}}
-    <div class="td-shell-sidebar__version">
-      {{ partial "navbar-version-selector.html" (dict "page" . "dropup" true) }}
-    </div>
-    {{ end -}}
-    <div class="td-shell-sidebar__utils">
-      {{ partial "language-selector.html" (dict "page" . "class" "td-shell-language-selector" "icon" "shell") }}
-      {{- if $darkMode.showMenu }}
-      <button type="button" class="td-shell-iconbtn td-shell-quick-theme" data-td-theme-toggle
-        title="{{ T "ui_theme_toggle" }}" aria-label="{{ T "ui_theme_toggle" }}">
-        {{- partialCached "shell/icon.html" "moon" "moon" -}}
-        {{- partialCached "shell/icon.html" "sun" "sun" -}}
-      </button>
-      {{- end }}
-      {{- with $config.projectRepo }}
-      <a class="td-shell-iconbtn" href="{{ . }}" target="_blank" rel="noopener noreferrer"
-        title="GitHub" aria-label="GitHub">{{ partialCached "shell/icon.html" "github" "github" }}</a>
-      {{- end }}
-    </div>
   </div>
   <div class="td-shell-sidebar__resizer" data-td-shell-resizer aria-hidden="true"></div>
 </div>

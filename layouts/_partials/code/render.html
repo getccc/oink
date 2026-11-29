@@ -1,8 +1,15 @@
 {{- $config := .config -}}
 {{- $highlighted := .highlighted -}}
-{{- $externalActions := .externalActions | default false -}}
+{{- $classTokens := findRE `\S+` $config.classes -}}
+{{- if and (in $classTokens "td-code-command") (findRE `class="[^"]*\b(ln|lnt|lntable)\b` (printf "%s" $highlighted)) -}}
+  {{- warnf "code block: td-code-command cannot use rendered line numbers at %s; using the regular block" $config.position -}}
+  {{- $classTokens = complement (slice "td-code-command") $classTokens -}}
+  {{- $config = merge $config (dict "classes" (delimit $classTokens " ")) -}}
+{{- end -}}
 {{- if and $config.wrap (strings.Contains (printf "%s" $highlighted) "lntable") -}}
-  {{- errorf "code block: wrap=true is incompatible with rendered table line numbers; use lineNos=inline or disable wrapping at %s" $config.position -}}
+  {{- warnf "code block: wrap=true is incompatible with rendered table line numbers at %s; disabling wrapping (use lineNos=inline to keep it)" $config.position -}}
+  {{- $classTokens = complement (slice "td-code--wrap") $classTokens -}}
+  {{- $config = merge $config (dict "wrap" false "classes" (delimit $classTokens " ")) -}}
 {{- end -}}
 {{- if ne $config.outputFormat "markdown" -}}
   {{- range findRESubmatch `\sid="([^"]+)"` (printf "%s" $highlighted) -}}
@@ -12,27 +19,22 @@
     ) -}}
   {{- end -}}
 {{- end -}}
-{{- $config.page.Store.Set "hasCodeBlock" true -}}
 {{- if or $config.copyEnabled $config.collapsible -}}
   {{- $config.page.Store.Set "hasCodeRuntime" true -}}
 {{- end -}}
 <div class="{{ $config.classes }}" id="{{ $config.rootID }}" data-td-code
-     data-language="{{ $config.language }}" data-line-count="{{ $config.lineCount }}"
-     {{- if $config.collapsible }} data-collapse-lines="{{ $config.collapseLines }}"{{ end }}
+     {{- if $config.autoID }} data-td-code-auto-id{{ end }}
+     data-td-language="{{ $config.language }}" data-td-line-count="{{ $config.lineCount }}"
+     {{- if $config.collapsible }} data-td-collapse-lines="{{ $config.collapseLines }}"{{ end }}
      {{- if $config.label }} role="group" aria-label="{{ $config.label }}"
      {{- else if $config.filename }} role="group" aria-labelledby="{{ $config.filenameID }}"{{ end }}
-     {{- range $name, $value := $config.genericAttributes }}
-     {{- $escapedValue := printf "%v" $value | htmlEscape -}}
-     {{ printf ` %s="%s"` $name $escapedValue | safeHTMLAttr }}
-     {{- end }}>
+     {{- partial "content/attrs.html" $config.genericAttributes }}>
   {{- if $config.filename }}
   <div class="td-code__header">
     <span class="td-code__filename" id="{{ $config.filenameID }}" title="{{ $config.filename }}">{{ $config.filename }}</span>
-    {{- if not $externalActions }}
-      {{- partial "code/actions.html" (dict "config" $config) -}}
-    {{- end }}
+    {{- partial "code/actions.html" (dict "config" $config) -}}
   </div>
-  {{- else if not $externalActions }}
+  {{- else }}
     {{- partial "code/actions.html" (dict "config" $config "compact" true) -}}
   {{- end }}
   <div class="td-code__viewport" id="{{ $config.rootID }}-viewport" data-td-code-viewport>
@@ -40,8 +42,8 @@
   </div>
   {{- if $config.collapsible }}
   <button class="td-code__expand" type="button" hidden data-td-code-expand
-          data-label-expand="{{ T "ui_code_show_all" (dict "Count" $config.lineCount) }}"
-          data-label-collapse="{{ T "ui_code_collapse" }}"
+          data-td-label-expand="{{ T "ui_code_show_all" (dict "Count" $config.lineCount) }}"
+          data-td-label-collapse="{{ T "ui_code_collapse" }}"
           aria-controls="{{ $config.rootID }}-viewport" aria-expanded="false">
     <span>{{ T "ui_code_show_all" (dict "Count" $config.lineCount) }}</span>
   </button>

@@ -1,5 +1,3 @@
-{{ with .Site.Params.plantuml }}
-{{ if .enable }}
 (function () {
     'use strict';
 
@@ -38,9 +36,9 @@
         return result;
     }
 
-    const imageURL = {{ .svg_image_url | jsonify | safeJS }};
+    const imageURL = {{ .server | jsonify | safeJS }};
     Array.prototype.forEach.call(
-        document.querySelectorAll('.language-plantuml'),
+        document.querySelectorAll('pre > code.language-plantuml'),
         function (code) {
             const pre = code.parentNode;
             if (!pre || !pre.parentNode) return;
@@ -54,10 +52,11 @@
             const rendered = document.createElement('img');
             rendered.setAttribute('src', imageURL + encoded);
             rendered.setAttribute('alt', 'PlantUML diagram');
+            rendered.addEventListener('error', function () {
+                if (rendered.parentNode) rendered.parentNode.replaceChild(pre, rendered);
+            });
             {{ end }}
             pre.parentNode.replaceChild(rendered, pre);
         },
     );
 })();
-{{ end }}
-{{ end }}

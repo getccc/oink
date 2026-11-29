@@ -32,31 +32,28 @@ params:
   github_repo: https://github.com/getccc/oink
   github_project_repo: https://github.com/getccc/oink
   github_subdir: yoabocc
-  rss_sections: [blog]
   time_format_blog: 2006年1月2日
   time_format_default: 2006年1月2日
-  offlineSearch: true
-  offlineSearchIndex: content
-  offlineSearchSummaryLength: 120
-  offlineSearchMaxResults: 12
+  offline_search: true
+  offline_search_index: content
+  offline_search_summary_length: 120
+  offline_search_max_results: 12
   copyright:
-    authors: yoabocc
-    url: https://github.com/getccc
+    authors: '[yoabocc](https://github.com/getccc)'
     from_year: 2026
   ui:
     shell_types: [blog]
     blog_section: blog
+    blog_index_size: 10
     quick_links: [blog]
-    typography:
-      preset: system
-    showLightDarkModeMenu: true
+    preset: slate
+    typography: system
+    dark_mode: true
     sidebar_icon_policy: groups
     sidebar_menu_compact: true
     sidebar_menu_foldable: true
-    image_zoom:
-      enable: true
-    feedback:
-      enable: false
+    image_zoom: true
+    feedback: false
     page_context_menu:
       enable: true
       assistant_links: false
